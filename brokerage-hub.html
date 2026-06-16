@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boutique Brokerage Hub - The Heritage Collection</title>
+  <meta name="description" content="A boutique partner funnel showcasing our founding story, curated listing collections, and admissions queries.">
+  
+  <!-- Fonts & Core Scripts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sand: '#f9f6f0',
+            charcoal: '#1a1a1a',
+            forest: '#1e362d',
+            brass: '#c5a880',
+            stone: '#e5ded4'
+          },
+          fontFamily: {
+            header: ['Futura', 'Jost', 'sans-serif'],
+            body: ['Roboto', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- GSAP & ThreeJS CDNs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  
+  <style>
+    .bg-sand { background-color: #f9f6f0; }
+    .text-charcoal { color: #1a1a1a; }
+  </style>
+</head>
+<body class="bg-sand text-charcoal font-body antialiased overflow-x-hidden">
+
+  <!-- Navbar -->
+  <header class="w-full bg-sand/90 backdrop-blur-md border-b border-stone sticky top-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 py-5 flex items-center justify-between">
+      <a href="index.html" class="flex items-center">
+        <img src="assets/logo.png" alt="The Heritage Collection Logo" class="h-8 md:h-10 w-auto object-contain">
+      </a>
+      <nav class="hidden md:flex items-center space-x-10">
+        <a href="index.html" class="font-header text-xs tracking-widest uppercase text-charcoal/80 hover:text-forest transition-colors duration-300">
+          The Portfolio
+        </a>
+        <a href="brokerage-hub.html" class="font-header text-xs tracking-widest uppercase text-forest font-bold border-b border-forest/30 pb-0.5">
+          Brokerage Hub
+        </a>
+        <a href="pre-construction-heritage.html" class="font-header text-xs tracking-widest uppercase text-charcoal/80 hover:text-forest transition-colors duration-300">
+          Pre-Construction
+        </a>
+      </nav>
+      <div class="flex items-center space-x-4">
+        <a href="#inquire" class="hidden sm:inline-block border border-forest px-6 py-2.5 font-header text-xs tracking-widest uppercase text-forest hover:bg-forest hover:text-sand transition-all duration-300 rounded-lg">
+          Inquire
+        </a>
+        <button id="mobile-menu-btn" class="md:hidden text-charcoal hover:text-forest focus:outline-none" aria-label="Toggle Navigation">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Navigation Drawer with transitions & rounded corners -->
+    <div id="mobile-menu" class="md:hidden bg-sand border-b border-stone w-full absolute left-0 py-6 px-8 space-y-4 shadow-sm opacity-0 -translate-y-4 pointer-events-none transition-all duration-300 ease-in-out z-40 rounded-b-lg">
+      <a href="index.html" class="block font-header text-xs tracking-widest uppercase text-charcoal hover:text-forest py-2">
+        The Portfolio
+      </a>
+      <a href="brokerage-hub.html" class="block font-header text-xs tracking-widest uppercase text-forest py-2">
+        Brokerage Hub
+      </a>
+      <a href="pre-construction-heritage.html" class="block font-header text-xs tracking-widest uppercase text-charcoal hover:text-forest py-2">
+        Pre-Construction
+      </a>
+      <a href="#inquire" class="block text-center border border-forest px-6 py-2.5 font-header text-xs tracking-widest uppercase text-forest hover:bg-forest hover:text-sand transition-all duration-300 mt-4 rounded-lg">
+        Inquire
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section with Parent Background and Overlay ThreeJS Canvas -->
+  <section class="relative h-[70vh] flex items-center justify-center text-center overflow-hidden bg-forest">
+    <!-- ThreeJS Canvas Container with lowered opacity -->
+    <div id="three-hero-container" class="absolute inset-0 z-0 opacity-30"></div>
+    <div class="absolute inset-0 bg-forest/20 z-10 pointer-events-none"></div>
+    
+    <!-- Hero Text Content -->
+    <div class="relative z-20 max-w-4xl px-6 space-y-6 select-none text-sand">
+      <span class="font-header text-xs tracking-[0.45em] uppercase text-brass font-semibold block">
+        The Boutique Partner Funnel
+      </span>
+      <h1 class="font-header text-5xl sm:text-7xl tracking-tight leading-none font-medium text-sand gs-reveal">
+        Heritage Custodians
+      </h1>
+      <div class="w-16 h-[1px] bg-brass mx-auto mt-6"></div>
+      <p class="font-body text-sm sm:text-base text-sand/80 max-w-xl mx-auto leading-relaxed tracking-wider">
+        Connecting historic architecture with conservation values.
+      </p>
+    </div>
+  </section>
+
+  <!-- Founder Story Section (Asymmetrical layout with image overlap & rounded corners) -->
+  <section class="py-28 bg-sand border-b border-stone">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+      
+      <!-- Left: Portrait overlapping box with rounded corners -->
+      <div class="lg:col-span-5 relative group border border-stone rounded-lg">
+        <div class="overflow-hidden aspect-[4/5] w-full rounded-lg">
+          <img src="assets/founder.png" alt="Aurelia Sterling" 
+               class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06] property-card-img rounded-lg">
+        </div>
+        <div class="absolute -bottom-6 -right-6 w-full h-full border border-brass/35 pointer-events-none -z-10 group-hover:translate-x-1 group-hover:translate-y-1 transition-transform duration-300 rounded-lg"></div>
+      </div>
+      
+      <!-- Right: Biography & Story -->
+      <div class="lg:col-span-7 space-y-8 lg:pl-8">
+        <span class="font-header text-xs tracking-[0.25em] uppercase text-brass font-bold block">Our Founding Story</span>
+        <h2 class="font-header text-4xl sm:text-5xl text-forest font-semibold leading-tight gs-reveal">
+          Aurelia Sterling
+        </h2>
+        <div class="space-y-6 font-body text-sm text-charcoal/85 leading-relaxed max-w-2xl">
+          <p class="first-letter:text-5xl first-letter:font-header first-letter:float-left first-letter:mr-3 first-letter:text-brass first-letter:font-bold">
+            As an architectural historian and preservationist, I founded The Heritage Collection with a singular vision: to treat historic homes not merely as real estate assets, but as works of art requiring stewardship. We curate properties that stand as monuments to human craftsmanship.
+          </p>
+          <p>
+            Every property we represent undergoes an extensive historical documentation survey, tracing structural lineages and recording material conservation requirements. We believe that matching these legacy structures with patrons who honor their history is essential for safeguarding our design heritage.
+          </p>
+        </div>
+        <div class="pt-4 flex items-center space-x-4">
+          <div class="w-10 h-[1px] bg-brass"></div>
+          <span class="font-header text-xs tracking-widest uppercase text-brass font-bold">Founder & Managing Partner</span>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- Curated Listing Collections (Tabs Component with rounded image corners) -->
+  <section class="py-24 bg-sand text-charcoal border-b border-stone">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8">
+      <div class="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="max-w-xl">
+          <span class="font-header text-xs tracking-[0.3em] uppercase text-brass font-semibold">Current Portfolio</span>
+          <h2 class="font-header text-4xl sm:text-5xl text-forest mt-3 font-medium leading-tight gs-reveal">
+            Curated Collections
+          </h2>
+        </div>
+        <div class="flex flex-wrap gap-2 border-b border-stone pb-1">
+          <button onclick="switchTab('tab-historic')" id="btn-tab-historic" class="tab-btn px-4 py-2 font-header text-xs tracking-widest uppercase border-b-2 border-forest text-forest font-semibold transition-all duration-300">
+            Historic Manors
+          </button>
+          <button onclick="switchTab('tab-modern')" id="btn-tab-modern" class="tab-btn px-4 py-2 font-header text-xs tracking-widest uppercase border-b-2 border-transparent text-charcoal/60 hover:text-forest transition-all duration-300">
+            Modernist Pavilions
+          </button>
+          <button onclick="switchTab('tab-coastal')" id="btn-tab-coastal" class="tab-btn px-4 py-2 font-header text-xs tracking-widest uppercase border-b-2 border-transparent text-charcoal/60 hover:text-forest transition-all duration-300">
+            Coastal Retreats
+          </button>
+        </div>
+      </div>
+      
+      <div id="tab-container">
+        <!-- Panel 1: Historic -->
+        <div id="tab-historic" class="tab-panel grid grid-cols-1 md:grid-cols-2 gap-12 transition-all duration-500">
+          <div class="group cursor-pointer">
+            <div class="overflow-hidden aspect-[16/10] w-full border border-stone relative rounded-lg">
+              <img src="assets/exterior.png" alt="Ochre House" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06] property-card-img rounded-lg">
+              <div class="absolute top-4 right-4 bg-forest text-sand text-[10px] tracking-widest uppercase font-header px-4 py-1.5 border border-brass/25 rounded-lg">Available</div>
+            </div>
+            <div class="mt-6 space-y-3">
+              <div class="flex items-center justify-between text-[11px] tracking-widest uppercase font-header text-brass">
+                <span>Oxfordshire, England</span>
+                <span>Built 1784</span>
+              </div>
+              <h3 class="font-header text-2xl text-forest group-hover:text-brass transition-colors duration-300 font-medium">The Ochre House</h3>
+              <p class="font-body text-sm text-charcoal/70 leading-relaxed">
+                A monumental Cotswold stone estate set within forty acres of walled botanical gardens, conservatory additions, and centuries-old oaks.
+              </p>
+            </div>
+          </div>
+          <div class="group cursor-pointer">
+            <div class="overflow-hidden aspect-[16/10] w-full border border-stone relative rounded-lg">
+              <img src="assets/library.png" alt="Stoneleigh Hall" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06] property-card-img rounded-lg">
+              <div class="absolute top-4 right-4 bg-forest text-sand text-[10px] tracking-widest uppercase font-header px-4 py-1.5 border border-brass/25 rounded-lg">Under Offer</div>
+            </div>
+            <div class="mt-6 space-y-3">
+              <div class="flex items-center justify-between text-[11px] tracking-widest uppercase font-header text-brass">
+                <span>Berkshire, England</span>
+                <span>Built 1842</span>
+              </div>
+              <h3 class="font-header text-2xl text-forest group-hover:text-brass transition-colors duration-300 font-medium">Stoneleigh Hall</h3>
+              <p class="font-body text-sm text-charcoal/70 leading-relaxed">
+                Featuring a rare two-story library chamber, plaster moldings restored by Italian master plasterers, and sprawling terraced water gardens.
+              </p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Panel 2: Modernist -->
+        <div id="tab-modern" class="tab-panel hidden grid grid-cols-1 md:grid-cols-2 gap-12 transition-all duration-500">
+          <div class="group cursor-pointer">
+            <div class="overflow-hidden aspect-[16/10] w-full border border-stone relative rounded-lg">
+              <img src="assets/pavilion.png" alt="Sylvan Pavilion" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06] property-card-img rounded-lg">
+              <div class="absolute top-4 right-4 bg-forest text-sand text-[10px] tracking-widest uppercase font-header px-4 py-1.5 border border-brass/25 rounded-lg">Available</div>
+            </div>
+            <div class="mt-6 space-y-3">
+              <div class="flex items-center justify-between text-[11px] tracking-widest uppercase font-header text-brass">
+                <span>Snoqualmie Forest, WA</span>
+                <span>Built 2022</span>
+              </div>
+              <h3 class="font-header text-2xl text-forest group-hover:text-brass transition-colors duration-300 font-medium">The Sylvan Pavilion</h3>
+              <p class="font-body text-sm text-charcoal/70 leading-relaxed">
+                A glass and sand-blasted concrete pavilion that bridges forest shadows with expansive views, offering a warm and minimalist architectural experience.
+              </p>
+            </div>
+          </div>
+          <div class="group cursor-pointer">
+            <div class="overflow-hidden aspect-[16/10] w-full border border-stone relative rounded-lg">
+              <div class="bg-forest aspect-[16/10] w-full flex items-center justify-center border border-stone overflow-hidden relative rounded-lg">
+                <svg class="w-24 h-24 text-brass/25 hover:scale-110 transition-transform duration-500" viewBox="0 0 100 100" fill="none" stroke="currentColor">
+                  <rect x="10" y="10" width="80" height="80" stroke-width="1"/>
+                  <line x1="10" y1="10" x2="90" y2="90" stroke-width="1"/>
+                  <line x1="90" y1="10" x2="10" y2="90" stroke-width="1"/>
+                </svg>
+              </div>
+              <div class="absolute top-4 right-4 bg-forest text-sand text-[10px] tracking-widest uppercase font-header px-4 py-1.5 border border-brass/25 rounded-lg">Private Listing</div>
+            </div>
+            <div class="mt-6 space-y-3">
+              <div class="flex items-center justify-between text-[11px] tracking-widest uppercase font-header text-brass">
+                <span>Kyoto Forest, Japan</span>
+                <span>Built 2020</span>
+              </div>
+              <h3 class="font-header text-2xl text-forest group-hover:text-brass transition-colors duration-300 font-medium">The Bamboo Observatory</h3>
+              <p class="font-body text-sm text-charcoal/70 leading-relaxed">
+                Exposed cedar framing and Japanese plaster walls define this serene residence situated alongside historic bamboo conservation plots.
+              </p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Panel 3: Coastal -->
+        <div id="tab-coastal" class="tab-panel hidden grid grid-cols-1 md:grid-cols-2 gap-12 transition-all duration-500">
+          <div class="group cursor-pointer">
+            <div class="overflow-hidden aspect-[16/10] w-full border border-stone relative rounded-lg">
+              <img src="assets/coastal.png" alt="Coastal Retreat" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06] property-card-img rounded-lg">
+              <div class="absolute top-4 right-4 bg-forest text-sand text-[10px] tracking-widest uppercase font-header px-4 py-1.5 border border-brass/25 rounded-lg">Available</div>
+            </div>
+            <div class="mt-6 space-y-3">
+              <div class="flex items-center justify-between text-[11px] tracking-widest uppercase font-header text-brass">
+                <span>Big Sur, CA</span>
+                <span>Built 2019</span>
+              </div>
+              <h3 class="font-header text-2xl text-forest group-hover:text-brass transition-colors duration-300 font-medium">The Clifftop Beacon</h3>
+              <p class="font-body text-sm text-charcoal/70 leading-relaxed">
+                Perched high on a rugged coastal cliff, this dark red-cedar structure frames ocean panoramas through floor-to-ceiling glass.
+              </p>
+            </div>
+          </div>
+          <div class="group cursor-pointer">
+            <div class="overflow-hidden aspect-[16/10] w-full border border-stone relative rounded-lg">
+              <img src="assets/conservatory.png" alt="The Pier House" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06] property-card-img rounded-lg">
+              <div class="absolute top-4 right-4 bg-forest text-sand text-[10px] tracking-widest uppercase font-header px-4 py-1.5 border border-brass/25 rounded-lg">Sold</div>
+            </div>
+            <div class="mt-6 space-y-3">
+              <div class="flex items-center justify-between text-[11px] tracking-widest uppercase font-header text-brass">
+                <span>Cornwall, England</span>
+                <span>Restored 2021</span>
+              </div>
+              <h3 class="font-header text-2xl text-forest group-hover:text-brass transition-colors duration-300 font-medium">The Pier House</h3>
+              <p class="font-body text-sm text-charcoal/70 leading-relaxed">
+                A restored harbor-facing stone structure combining industrial-era iron details with modern maritime warmth and glass lookouts.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- admissions query (Form Component with Custom Styled Checkbox Labels & rounded corners) -->
+  <section id="inquire" class="py-24 bg-forest text-sand">
+    <div class="max-w-4xl mx-auto px-6 sm:px-8">
+      <div class="text-center mb-16 space-y-4">
+        <span class="font-header text-xs tracking-[0.3em] uppercase text-brass font-semibold">The Admissions Query</span>
+        <h2 class="font-header text-4xl text-sand font-medium leading-tight">Request Custodianship</h2>
+        <p class="font-body text-sm text-sand/70 max-w-lg mx-auto leading-relaxed">
+          Admission to our off-market portfolio requires an alignment of preservation values. Please share your architectural requirements.
+        </p>
+      </div>
+      <form class="bg-[#172b24] border border-brass/20 p-8 sm:p-12 space-y-10 shadow-lg rounded-lg" onsubmit="event.preventDefault();">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+          <div class="flex flex-col space-y-2">
+            <label for="name" class="font-header text-xs tracking-widest uppercase text-brass">Full Name</label>
+            <input type="text" id="name" required class="bg-transparent border-b border-sand/30 py-2.5 text-sm text-sand focus:outline-none focus:border-brass font-body">
+          </div>
+          <div class="flex flex-col space-y-2">
+            <label for="email" class="font-header text-xs tracking-widest uppercase text-brass">Direct Email</label>
+            <input type="email" id="email" required class="bg-transparent border-b border-sand/30 py-2.5 text-sm text-sand focus:outline-none focus:border-brass font-body">
+          </div>
+        </div>
+        <div class="space-y-4">
+          <span class="font-header text-xs tracking-widest uppercase text-brass block">Architectural Affiliation</span>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <label class="border border-sand/15 p-4 flex flex-col justify-between aspect-square cursor-pointer hover:border-brass/50 transition-colors duration-300 relative group select-none checkbox-label rounded-lg">
+              <input type="checkbox" name="style" value="historic" class="sr-only">
+              <div class="w-3.5 h-3.5 border border-sand/30 rounded-sm self-end flex items-center justify-center transition-all duration-300 check-indicator">
+                <svg class="w-2.5 h-2.5 text-forest hidden" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"></path>
+                </svg>
+              </div>
+              <span class="font-header text-xs tracking-wider uppercase text-sand/85 group-hover:text-brass transition-colors mt-auto block select-text">Historic Cotswold</span>
+            </label>
+            <label class="border border-sand/15 p-4 flex flex-col justify-between aspect-square cursor-pointer hover:border-brass/50 transition-colors duration-300 relative group select-none checkbox-label rounded-lg">
+              <input type="checkbox" name="style" value="modernist" class="sr-only">
+              <div class="w-3.5 h-3.5 border border-sand/30 rounded-sm self-end flex items-center justify-center transition-all duration-300 check-indicator">
+                <svg class="w-2.5 h-2.5 text-forest hidden" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"></path>
+                </svg>
+              </div>
+              <span class="font-header text-xs tracking-wider uppercase text-sand/85 group-hover:text-brass transition-colors mt-auto block select-text">Modernist Pavilion</span>
+            </label>
+            <label class="border border-sand/15 p-4 flex flex-col justify-between aspect-square cursor-pointer hover:border-brass/50 transition-colors duration-300 relative group select-none checkbox-label rounded-lg">
+              <input type="checkbox" name="style" value="coastal" class="sr-only">
+              <div class="w-3.5 h-3.5 border border-sand/30 rounded-sm self-end flex items-center justify-center transition-all duration-300 check-indicator">
+                <svg class="w-2.5 h-2.5 text-forest hidden" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"></path>
+                </svg>
+              </div>
+              <span class="font-header text-xs tracking-wider uppercase text-sand/85 group-hover:text-brass transition-colors mt-auto block select-text">Coastal Cliff</span>
+            </label>
+            <label class="border border-sand/15 p-4 flex flex-col justify-between aspect-square cursor-pointer hover:border-brass/50 transition-colors duration-300 relative group select-none checkbox-label rounded-lg">
+              <input type="checkbox" name="style" value="preservation" class="sr-only">
+              <div class="w-3.5 h-3.5 border border-sand/30 rounded-sm self-end flex items-center justify-center transition-all duration-300 check-indicator">
+                <svg class="w-2.5 h-2.5 text-forest hidden" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"></path>
+                </svg>
+              </div>
+              <span class="font-header text-xs tracking-wider uppercase text-sand/85 group-hover:text-brass transition-colors mt-auto block select-text">Restoration Project</span>
+            </label>
+          </div>
+        </div>
+        <div class="flex flex-col space-y-2">
+          <label for="statement" class="font-header text-xs tracking-widest uppercase text-brass">Preservation & Custodianship Statement</label>
+          <textarea id="statement" rows="4" placeholder="Briefly describe your intention for the property's historical conservation..." class="bg-transparent border border-sand/20 p-4 text-sm text-sand focus:outline-none focus:border-brass font-body leading-relaxed rounded-lg"></textarea>
+        </div>
+        <div class="text-center pt-4">
+          <button type="submit" class="bg-brass text-forest hover:bg-sand hover:text-forest border border-brass px-10 py-4 font-header text-xs tracking-[0.2em] uppercase font-bold transition-all duration-300 rounded-lg">
+            Submit Admissions Query
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-forest text-sand/90 py-20 border-t border-brass/20">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8">
+      <div class="md:col-span-4 space-y-6">
+        <div class="flex flex-col">
+          <span class="font-header text-sm tracking-[0.3em] uppercase text-brass font-semibold">THE HERITAGE</span>
+          <span class="font-header text-xs tracking-[0.45em] uppercase text-sand/50 mt-1">COLLECTION</span>
+        </div>
+        <p class="font-body text-sm text-sand/70 leading-relaxed max-w-sm">
+          Curating architectural legacies and historic residences for generations. We honor provenance, craft, and architectural integrity in every acquisition.
+        </p>
+      </div>
+      <div class="md:col-span-4 grid grid-cols-2 gap-8">
+        <div class="space-y-4">
+          <h4 class="font-header text-xs tracking-widest uppercase text-brass font-medium">The Portfolio</h4>
+          <ul class="space-y-2.5 font-body text-sm text-sand/65">
+            <li><a href="index.html" class="hover:text-brass transition-colors duration-300">Historic Manors</a></li>
+            <li><a href="index.html" class="hover:text-brass transition-colors duration-300">Modern Pavilions</a></li>
+            <li><a href="pre-construction-heritage.html" class="hover:text-brass transition-colors duration-300">Restorations</a></li>
+          </ul>
+        </div>
+        <div class="space-y-4">
+          <h4 class="font-header text-xs tracking-widest uppercase text-brass font-medium">The Boutique</h4>
+          <ul class="space-y-2.5 font-body text-sm text-sand/65">
+            <li><a href="brokerage-hub.html" class="hover:text-brass transition-colors duration-300">Our Founder</a></li>
+            <li><a href="brokerage-hub.html" class="hover:text-brass transition-colors duration-300">Admissions Query</a></li>
+            <li><a href="pre-construction-heritage.html" class="hover:text-brass transition-colors duration-300">Milestones</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="md:col-span-4 space-y-6">
+        <h4 class="font-header text-xs tracking-widest uppercase text-brass font-medium">The Heritage Dispatch</h4>
+        <p class="font-body text-sm text-sand/70 leading-relaxed">
+          Subscribe to receive private lookbooks, architectural essays, and off-market heritage offerings.
+        </p>
+        <form class="flex flex-col sm:flex-row gap-3">
+          <input type="email" placeholder="Enter your email" required class="bg-transparent border border-sand/30 px-4 py-2 text-sm text-sand placeholder-sand/40 focus:outline-none focus:border-brass flex-grow font-body rounded-lg">
+          <button type="submit" class="bg-brass text-forest hover:bg-sand hover:text-forest px-6 py-2 text-xs tracking-widest uppercase font-header font-semibold transition-all duration-300 rounded-lg">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 mt-16 pt-8 border-t border-sand/10 flex flex-col md:flex-row items-center justify-between gap-6">
+      <p class="font-body text-xs text-sand/55 text-center md:text-left">&copy; 2026 The Heritage Collection. All architectural properties are subject to historical protection covenants.</p>
+      <div class="flex items-center space-x-6 text-xs text-sand/55 font-body">
+        <a href="#" class="hover:text-brass transition-colors duration-300">Licensing</a>
+        <a href="#" class="hover:text-brass transition-colors duration-300">Privacy Policy</a>
+        <a href="#" class="hover:text-brass transition-colors duration-300">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactivity Scripts -->
+  <script>
+    // 1. Mobile Menu Toggle with transitions
+    document.addEventListener('DOMContentLoaded', () => {
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      if (btn && menu) {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = !menu.classList.contains('pointer-events-none');
+          if (isOpen) {
+            menu.classList.add('opacity-0', '-translate-y-4', 'pointer-events-none');
+            menu.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+          } else {
+            menu.classList.remove('opacity-0', '-translate-y-4', 'pointer-events-none');
+            menu.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+          }
+        });
+        document.addEventListener('click', (e) => {
+          if (!menu.contains(e.target) && e.target !== btn) {
+            menu.classList.add('opacity-0', '-translate-y-4', 'pointer-events-none');
+            menu.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+          }
+        });
+      }
+    });
+
+    // 2. Custom Checkbox Label toggles
+    document.addEventListener('DOMContentLoaded', () => {
+      const checkboxes = document.querySelectorAll('input[name="style"]');
+      checkboxes.forEach(input => {
+        updateLabelStyle(input);
+        input.addEventListener('change', () => updateLabelStyle(input));
+      });
+      function updateLabelStyle(input) {
+        const label = input.closest('label');
+        if (!label) return;
+        const span = label.querySelector('span');
+        const indicator = label.querySelector('.check-indicator');
+        const checkIcon = indicator ? indicator.querySelector('svg') : null;
+        
+        if (input.checked) {
+          label.classList.remove('border-sand/15', 'text-sand');
+          label.classList.add('border-brass', 'text-brass', 'bg-[#1e362d]');
+          if (span) {
+            span.classList.remove('text-sand/85', 'group-hover:text-brass');
+            span.classList.add('text-brass');
+          }
+          if (indicator) {
+            indicator.classList.remove('border-sand/30');
+            indicator.classList.add('border-brass', 'bg-brass');
+          }
+          if (checkIcon) checkIcon.classList.remove('hidden');
+        } else {
+          label.classList.add('border-sand/15', 'text-sand');
+          label.classList.remove('border-brass', 'text-brass', 'bg-[#1e362d]');
+          if (span) {
+            span.classList.add('text-sand/85', 'group-hover:text-brass');
+            span.classList.remove('text-brass');
+          }
+          if (indicator) {
+            indicator.classList.add('border-sand/30');
+            indicator.classList.remove('border-brass', 'bg-brass');
+          }
+          if (checkIcon) checkIcon.classList.add('hidden');
+        }
+      }
+    });
+
+    // 3. Tab switching logic
+    function switchTab(tabId) {
+      const panels = document.querySelectorAll('.tab-panel');
+      panels.forEach(panel => panel.classList.add('hidden'));
+      
+      const buttons = document.querySelectorAll('.tab-btn');
+      buttons.forEach(btn => {
+        btn.classList.remove('border-forest', 'text-forest', 'font-semibold');
+        btn.classList.add('border-transparent', 'text-charcoal/60');
+      });
+      
+      const activePanel = document.getElementById(tabId);
+      if (activePanel) activePanel.classList.remove('hidden');
+      
+      const activeBtn = document.getElementById('btn-' + tabId);
+      if (activeBtn) {
+        activeBtn.classList.remove('border-transparent', 'text-charcoal/60');
+        activeBtn.classList.add('border-forest', 'text-forest', 'font-semibold');
+      }
+    }
+
+    // 4. GSAP Reveals
+    if (window.gsap && window.ScrollTrigger) {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.utils.toArray('.gs-reveal').forEach((elem) => {
+        gsap.fromTo(elem, 
+          { y: 30, opacity: 0 },
+          {
+            scrollTrigger: {
+              trigger: elem,
+              start: "top 85%",
+              toggleActions: "play none none none"
+            },
+            y: 0,
+            opacity: 1,
+            duration: 1.2,
+            ease: "power3.out"
+          }
+        );
+      });
+    }
+
+    // 5. Three.js background animation
+    (function initThree() {
+      const container = document.getElementById('three-hero-container');
+      if (!container) return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(65, container.clientWidth / container.clientHeight, 0.1, 1000);
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.appendChild(renderer.domElement);
+
+      const particlesCount = 700;
+      const positions = new Float32Array(particlesCount * 3);
+      const randomSpeeds = new Float32Array(particlesCount);
+      
+      for (let i = 0; i < particlesCount * 3; i += 3) {
+        positions[i] = (Math.random() - 0.5) * 12; // x
+        positions[i+1] = (Math.random() - 0.5) * 8; // y
+        positions[i+2] = (Math.random() - 0.5) * 6; // z
+        randomSpeeds[i/3] = 0.001 + Math.random() * 0.002;
+      }
+      
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      
+      const createTexture = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 16;
+        canvas.height = 16;
+        const ctx = canvas.getContext('2d');
+        const gradient = ctx.createRadialGradient(8, 8, 0, 8, 8, 8);
+        gradient.addColorStop(0, 'rgba(197, 168, 128, 1)');
+        gradient.addColorStop(1, 'rgba(197, 168, 128, 0)');
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, 16, 16);
+        return new THREE.CanvasTexture(canvas);
+      };
+
+      const material = new THREE.PointsMaterial({
+        size: 0.06,
+        map: createTexture(),
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      
+      const particleSystem = new THREE.Points(geometry, material);
+      scene.add(particleSystem);
+      
+      camera.position.z = 4.5;
+
+      let mouseX = 0, mouseY = 0, targetX = 0, targetY = 0;
+      window.addEventListener('mousemove', (e) => {
+        mouseX = (e.clientX / window.innerWidth) - 0.5;
+        mouseY = (e.clientY / window.innerHeight) - 0.5;
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const pos = geometry.attributes.position.array;
+        for (let i = 0; i < particlesCount; i++) {
+          const idx = i * 3 + 1;
+          pos[idx] += randomSpeeds[i];
+          if (pos[idx] > 4) pos[idx] = -4;
+        }
+        geometry.attributes.position.needsUpdate = true;
+
+        targetX += (mouseX - targetX) * 0.05;
+        targetY += (mouseY - targetY) * 0.05;
+        particleSystem.rotation.y = targetX * 0.4;
+        particleSystem.rotation.x = -targetY * 0.4;
+
+        renderer.render(scene, camera);
+      }
+
+      animate();
+
+      window.addEventListener('resize', () => {
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+    })();
+  </script>
+</body>
+</html>

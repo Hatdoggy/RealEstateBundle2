@@ -1,0 +1,245 @@
+<!-- Restoration & Construction Timeline Component -->
+<section class="py-24 bg-sand text-charcoal border-b border-stone">
+  <div class="max-w-7xl mx-auto px-6 sm:px-8">
+    
+    <!-- Section Title -->
+    <div class="mb-20 max-w-2xl">
+      <span class="font-header text-xs tracking-[0.3em] uppercase text-brass font-semibold">Active Restorations</span>
+      <h2 class="font-header text-4xl sm:text-5xl text-forest mt-3 font-medium leading-tight opacity-0 translate-y-8 gs-reveal">
+        Restoration Milestones
+      </h2>
+      <p class="font-body text-sm text-charcoal/70 mt-6 leading-relaxed">
+        Our historic restorations follow strict preservation protocols. Explore the status of current phases at the Stoneleigh East Pavilion.
+      </p>
+    </div>
+    
+    <!-- Interactive Timeline Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      
+      <!-- Left: Interactive List / Phase Selector -->
+      <div class="lg:col-span-5 space-y-4">
+        
+        <!-- Phase 1 (Active) with rounded-lg -->
+        <button onclick="selectPhase('phase-1')" id="btn-phase-1" 
+                class="phase-btn w-full text-left p-6 border border-brass bg-[#f1ede6] transition-all duration-300 flex items-center justify-between group rounded-lg">
+          <div class="space-y-1">
+            <span class="font-header text-[10px] tracking-widest uppercase text-brass font-bold">Phase 01</span>
+            <h3 class="font-header text-lg text-forest font-semibold group-hover:text-brass transition-colors">
+              Curation & Survey
+            </h3>
+          </div>
+          <span class="font-body text-xs text-brass border border-brass px-2.5 py-1 uppercase tracking-widest bg-sand rounded-lg">
+            Complete
+          </span>
+        </button>
+        
+        <!-- Phase 2 with rounded-lg -->
+        <button onclick="selectPhase('phase-2')" id="btn-phase-2" 
+                class="phase-btn w-full text-left p-6 border border-stone bg-transparent hover:bg-[#f1ede6] transition-all duration-300 flex items-center justify-between group rounded-lg">
+          <div class="space-y-1">
+            <span class="font-header text-[10px] tracking-widest uppercase text-charcoal/50">Phase 02</span>
+            <h3 class="font-header text-lg text-forest font-semibold group-hover:text-brass transition-colors">
+              Structural Stabilisation
+            </h3>
+          </div>
+          <span class="font-body text-xs text-forest border border-forest px-2.5 py-1 uppercase tracking-widest bg-transparent rounded-lg">
+            Active
+          </span>
+        </button>
+        
+        <!-- Phase 3 with rounded-lg -->
+        <button onclick="selectPhase('phase-3')" id="btn-phase-3" 
+                class="phase-btn w-full text-left p-6 border border-stone bg-transparent hover:bg-[#f1ede6] transition-all duration-300 flex items-center justify-between group rounded-lg">
+          <div class="space-y-1">
+            <span class="font-header text-[10px] tracking-widest uppercase text-charcoal/50">Phase 03</span>
+            <h3 class="font-header text-lg text-forest font-semibold group-hover:text-brass transition-colors">
+              Timber & Masonry Care
+            </h3>
+          </div>
+          <span class="font-body text-xs text-charcoal/40 border border-stone px-2.5 py-1 uppercase tracking-widest bg-transparent rounded-lg">
+            Pending
+          </span>
+        </button>
+        
+        <!-- Phase 4 with rounded-lg -->
+        <button onclick="selectPhase('phase-4')" id="btn-phase-4" 
+                class="phase-btn w-full text-left p-6 border border-stone bg-transparent hover:bg-[#f1ede6] transition-all duration-300 flex items-center justify-between group rounded-lg">
+          <div class="space-y-1">
+            <span class="font-header text-[10px] tracking-widest uppercase text-charcoal/50">Phase 04</span>
+            <h3 class="font-header text-lg text-forest font-semibold group-hover:text-brass transition-colors">
+              Modernist Integration
+            </h3>
+          </div>
+          <span class="font-body text-xs text-charcoal/40 border border-stone px-2.5 py-1 uppercase tracking-widest bg-transparent rounded-lg">
+            Pending
+          </span>
+        </button>
+        
+      </div>
+      
+      <!-- Right: Detailed Info Panel with rounded-lg -->
+      <div class="lg:col-span-7 bg-[#f5f1ea] border border-stone p-8 sm:p-12 min-h-[350px] flex flex-col justify-between relative overflow-hidden rounded-lg">
+        
+        <!-- Details Container -->
+        <div id="phase-details-container">
+          
+          <!-- Phase 1 Details -->
+          <div id="phase-1-details" class="phase-detail-panel space-y-6 transition-all duration-300">
+            <div class="flex items-center justify-between border-b border-stone pb-4">
+              <span class="font-header text-xs tracking-widest uppercase text-brass font-bold">Survey Stage</span>
+              <span class="font-body text-sm text-charcoal/60">Q1 2026 - Q2 2026</span>
+            </div>
+            <h4 class="font-header text-2xl text-forest font-semibold">Curation, Archival Research & Deep Site Survey</h4>
+            <p class="font-body text-sm text-charcoal/75 leading-relaxed">
+              Before a single stone was touched, architectural historians researched historical deeds, blueprint fragments, and correspondence dating back to 1784. Ground-penetrating radar scanned the foundation lines to confirm structural alignment, and local stonemasons cataloged original stone blocks for precise conservation reuse.
+            </p>
+            <div class="grid grid-cols-2 gap-6 pt-4 text-xs font-body text-charcoal/70">
+              <div>
+                <strong class="block text-forest uppercase tracking-wider font-header mb-1 text-[10px]">Primary Focus</strong>
+                Archival authenticity & foundation survey.
+              </div>
+              <div>
+                <strong class="block text-forest uppercase tracking-wider font-header mb-1 text-[10px]">Materials Cataloged</strong>
+                Cotswold limestone, hand-hewn oak beams.
+              </div>
+            </div>
+          </div>
+          
+          <!-- Phase 2 Details (Hidden initially) -->
+          <div id="phase-2-details" class="phase-detail-panel hidden space-y-6 transition-all duration-300">
+            <div class="flex items-center justify-between border-b border-stone pb-4">
+              <span class="font-header text-xs tracking-widest uppercase text-brass font-bold">Stabilisation Stage</span>
+              <span class="font-body text-sm text-charcoal/60">Q3 2026 (In Progress)</span>
+            </div>
+            <h4 class="font-header text-2xl text-forest font-semibold">Foundation Underpinning & Structural Support</h4>
+            <p class="font-body text-sm text-charcoal/75 leading-relaxed">
+              This critical stage involves introducing high-pressure lime-based grout underneath settling masonry walls to consolidate the earth. Steel tieback rods are being installed across the library timber joists to arrest outward wall deflection, preserving the historic shell while guaranteeing safety for generations.
+            </p>
+            <div class="grid grid-cols-2 gap-6 pt-4 text-xs font-body text-charcoal/70">
+              <div>
+                <strong class="block text-forest uppercase tracking-wider font-header mb-1 text-[10px]">Primary Focus</strong>
+                Seismic stability & masonry consolidation.
+              </div>
+              <div>
+                <strong class="block text-forest uppercase tracking-wider font-header mb-1 text-[10px]">Key Additions</strong>
+                Micro-piles, hydraulic lime injections.
+              </div>
+            </div>
+          </div>
+          
+          <!-- Phase 3 Details (Hidden initially) -->
+          <div id="phase-3-details" class="phase-detail-panel hidden space-y-6 transition-all duration-300">
+            <div class="flex items-center justify-between border-b border-stone pb-4">
+              <span class="font-header text-xs tracking-widest uppercase text-brass font-bold">Conservation Stage</span>
+              <span class="font-body text-sm text-charcoal/60">Q4 2026 (Scheduled)</span>
+            </div>
+            <h4 class="font-header text-2xl text-forest font-semibold">Limestone Re-pointing & Timber Joinery Repair</h4>
+            <p class="font-body text-sm text-charcoal/75 leading-relaxed">
+              Stonemasons will remove failing portland-cement mortar from 1950s repairs and replace it with breathable hot-lime mortar matching the color and composition of the original 18th-century mix. Damaged timber beam segments will receive oak-spli joint restorations, retaining the old structural logs.
+            </p>
+            <div class="grid grid-cols-2 gap-6 pt-4 text-xs font-body text-charcoal/70">
+              <div>
+                <strong class="block text-forest uppercase tracking-wider font-header mb-1 text-[10px]">Primary Focus</strong>
+                Breathable mortar work & timber joinery.
+              </div>
+              <div>
+                <strong class="block text-forest uppercase tracking-wider font-header mb-1 text-[10px]">Key Formulas</strong>
+                Hot-mixed lime, local calcified aggregates.
+              </div>
+            </div>
+          </div>
+          
+          <!-- Phase 4 Details (Hidden initially) -->
+          <div id="phase-4-details" class="phase-detail-panel hidden space-y-6 transition-all duration-300">
+            <div class="flex items-center justify-between border-b border-stone pb-4">
+              <span class="font-header text-xs tracking-widest uppercase text-brass font-bold">Modernisation Stage</span>
+              <span class="font-body text-sm text-charcoal/60">Q1 2027 (Scheduled)</span>
+            </div>
+            <h4 class="font-header text-2xl text-forest font-semibold">Invisible Smart-Grid Integration & Geothermal Loop</h4>
+            <p class="font-body text-sm text-charcoal/75 leading-relaxed">
+              Integrating 21st-century infrastructure without compromising historic visual fabric. Underfloor heating will be laid beneath recovered lime-washed flagstones. Power and high-speed fiber lines will be threaded through custom hollow wood baseboards, connected to a quiet geothermal field under the lawn.
+            </p>
+            <div class="grid grid-cols-2 gap-6 pt-4 text-xs font-body text-charcoal/70">
+              <div>
+                <strong class="block text-forest uppercase tracking-wider font-header mb-1 text-[10px]">Primary Focus</strong>
+                Invisible climate control & smart systems.
+              </div>
+              <div>
+                <strong class="block text-forest uppercase tracking-wider font-header mb-1 text-[10px]">Technology</strong>
+                Under-floor geothermal hydronic system.
+              </div>
+            </div>
+          </div>
+          
+        </div>
+        
+        <!-- Progress Bar Indicator at bottom -->
+        <div class="mt-8 pt-4 border-t border-stone">
+          <div class="flex items-center justify-between text-xs font-body text-charcoal/60 mb-2">
+            <span>Overall Project Progress</span>
+            <span id="progress-percent">45%</span>
+          </div>
+          <div class="w-full bg-[#e3ded5] h-1 rounded-full overflow-hidden">
+            <div id="progress-fill" class="bg-brass h-1 transition-all duration-500 rounded-full" style="width: 45%;"></div>
+          </div>
+        </div>
+        
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<script>
+  function selectPhase(phaseId) {
+    // Hide all phase panels
+    const panels = document.querySelectorAll('.phase-detail-panel');
+    panels.forEach(p => p.classList.add('hidden'));
+    
+    // Show selected panel
+    const selectedPanel = document.getElementById(phaseId + '-details');
+    if (selectedPanel) {
+      selectedPanel.classList.remove('hidden');
+    }
+    
+    // Style all buttons back to inactive
+    const buttons = document.querySelectorAll('.phase-btn');
+    buttons.forEach(btn => {
+      btn.classList.remove('border-brass', 'bg-[#f1ede6]');
+      btn.classList.add('border-stone', 'bg-transparent');
+      // Fix subheaders styling
+      const phaseNum = btn.querySelector('.font-header:first-child');
+      if (phaseNum) {
+        phaseNum.classList.remove('text-brass', 'font-bold');
+        phaseNum.classList.add('text-charcoal/50');
+      }
+    });
+    
+    // Highlight active button
+    const activeBtn = document.getElementById('btn-' + phaseId);
+    if (activeBtn) {
+      activeBtn.classList.remove('border-stone', 'bg-transparent');
+      activeBtn.classList.add('border-brass', 'bg-[#f1ede6]');
+      
+      const phaseNum = activeBtn.querySelector('.font-header:first-child');
+      if (phaseNum) {
+        phaseNum.classList.remove('text-charcoal/50');
+        phaseNum.classList.add('text-brass', 'font-bold');
+      }
+    }
+    
+    // Update progress bar
+    const progressFill = document.getElementById('progress-fill');
+    const progressPercent = document.getElementById('progress-percent');
+    if (progressFill && progressPercent) {
+      let percent = "45%";
+      if (phaseId === 'phase-1') percent = "100%";
+      else if (phaseId === 'phase-2') percent = "45%";
+      else if (phaseId === 'phase-3') percent = "15%";
+      else if (phaseId === 'phase-4') percent = "0%";
+      
+      progressFill.style.width = percent;
+      progressPercent.innerText = percent;
+    }
+  }
+</script>

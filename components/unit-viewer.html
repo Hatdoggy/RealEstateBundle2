@@ -1,0 +1,206 @@
+<!-- Unit Viewer Component -->
+<section class="py-24 bg-sand text-charcoal">
+  <div class="max-w-7xl mx-auto px-6 sm:px-8">
+    
+    <!-- Section Title -->
+    <div class="mb-16">
+      <span class="font-header text-xs tracking-[0.3em] uppercase text-brass font-semibold">The Residences</span>
+      <h2 class="font-header text-4xl sm:text-5xl text-forest mt-3 font-medium leading-tight opacity-0 translate-y-8 gs-reveal">
+        Bespoke Floorplans
+      </h2>
+      <p class="font-body text-sm text-charcoal/70 mt-6 leading-relaxed max-w-xl">
+        Each residence features unique historic volumes and layout geometry. Select a unit below to review architectural blueprints and core parameters.
+      </p>
+    </div>
+    
+    <!-- Unit Selector Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      
+      <!-- Left: Selector and Details -->
+      <div class="lg:col-span-5 space-y-8">
+        
+        <!-- Unit Selection Buttons -->
+        <div class="border-l border-stone space-y-2 pl-4">
+          <button onclick="selectUnit('unit-1')" id="btn-unit-1" 
+                  class="unit-btn block text-left w-full py-2 font-header text-sm tracking-wider text-forest font-semibold border-l-2 border-forest -ml-[18px] pl-4 transition-all duration-300">
+            Residence 01: The Library Suite
+          </button>
+          <button onclick="selectUnit('unit-2')" id="btn-unit-2" 
+                  class="unit-btn block text-left w-full py-2 font-header text-sm tracking-wider text-charcoal/60 hover:text-forest border-l-2 border-transparent -ml-[18px] pl-4 transition-all duration-300">
+            Residence 02: The Conservatory Duplex
+          </button>
+          <button onclick="selectUnit('unit-3')" id="btn-unit-3" 
+                  class="unit-btn block text-left w-full py-2 font-header text-sm tracking-wider text-charcoal/60 hover:text-forest border-l-2 border-transparent -ml-[18px] pl-4 transition-all duration-300">
+            Residence 03: The East Coach House
+          </button>
+        </div>
+        
+        <!-- Unit Details Panels -->
+        <div>
+          <!-- Unit 1 Details -->
+          <div id="unit-1-details" class="unit-detail-panel space-y-6">
+            <h3 class="font-header text-2xl text-forest font-semibold">The Great Library Suite</h3>
+            <p class="font-body text-sm text-charcoal/70 leading-relaxed">
+              Occupying the original library wing, this duplex residence is centered around the double-height fireplace hearth and floor-to-ceiling mahogany bookshelves. Custom spiral iron stairs lead to a mezzanine reading balcony.
+            </p>
+            <table class="w-full text-left font-body text-xs border-t border-b border-stone py-4">
+              <tr class="border-b border-stone/50"><td class="py-2.5 font-header uppercase tracking-wider text-brass text-[10px]">Total Area</td><td class="py-2.5 text-right font-medium">3,450 SQ FT / 320 SQ M</td></tr>
+              <tr class="border-b border-stone/50"><td class="py-2.5 font-header uppercase tracking-wider text-brass text-[10px]">Bedrooms</td><td class="py-2.5 text-right font-medium">2 Suites + Mezzanine</td></tr>
+              <tr><td class="py-2.5 font-header uppercase tracking-wider text-brass text-[10px]">Historic Element</td><td class="py-2.5 text-right font-medium">Original 1784 Stone Hearth</td></tr>
+            </table>
+          </div>
+          
+          <!-- Unit 2 Details (Hidden) -->
+          <div id="unit-2-details" class="unit-detail-panel hidden space-y-6">
+            <h3 class="font-header text-2xl text-forest font-semibold">The Conservatory Duplex</h3>
+            <p class="font-body text-sm text-charcoal/70 leading-relaxed">
+              Encompassing the botanical glass conservatory and the west wing gardens, this bright home merges grand historic iron framing with private lawn layouts and modern kitchen extensions.
+            </p>
+            <table class="w-full text-left font-body text-xs border-t border-b border-stone py-4">
+              <tr class="border-b border-stone/50"><td class="py-2.5 font-header uppercase tracking-wider text-brass text-[10px]">Total Area</td><td class="py-2.5 text-right font-medium">4,120 SQ FT / 382 SQ M</td></tr>
+              <tr class="border-b border-stone/50"><td class="py-2.5 font-header uppercase tracking-wider text-brass text-[10px]">Bedrooms</td><td class="py-2.5 text-right font-medium">3 Suites + Private Garden</td></tr>
+              <tr><td class="py-2.5 font-header uppercase tracking-wider text-brass text-[10px]">Historic Element</td><td class="py-2.5 text-right font-medium">Victorian Wrought-Iron Conservatory</td></tr>
+            </table>
+          </div>
+          
+          <!-- Unit 3 Details (Hidden) -->
+          <div id="unit-3-details" class="unit-detail-panel hidden space-y-6">
+            <h3 class="font-header text-2xl text-forest font-semibold">The East Coach House</h3>
+            <p class="font-body text-sm text-charcoal/70 leading-relaxed">
+              A standalone stone residence based on the original 18th-century coach house. Fully detached, it features exposed hand-hewn oak roof timbers and a private gated courtyard for exceptional security and isolation.
+            </p>
+            <table class="w-full text-left font-body text-xs border-t border-b border-stone py-4">
+              <tr class="border-b border-stone/50"><td class="py-2.5 font-header uppercase tracking-wider text-brass text-[10px]">Total Area</td><td class="py-2.5 text-right font-medium">2,890 SQ FT / 268 SQ M</td></tr>
+              <tr class="border-b border-stone/50"><td class="py-2.5 font-header uppercase tracking-wider text-brass text-[10px]">Bedrooms</td><td class="py-2.5 text-right font-medium">2 Suites + Gated Court</td></tr>
+              <tr><td class="py-2.5 font-header uppercase tracking-wider text-brass text-[10px]">Historic Element</td><td class="py-2.5 text-right font-medium">Exposed Structural Oak Trusses</td></tr>
+            </table>
+          </div>
+        </div>
+        
+      </div>
+      
+      <!-- Right: Interactive Architectural Blueprint/Drawing with rounded corners -->
+      <div class="lg:col-span-7 bg-[#f2eede] border border-stone p-8 sm:p-12 aspect-[4/3] flex items-center justify-center relative shadow-inner overflow-hidden group rounded-lg cursor-zoom-in" onclick="openBlueprintModal()">
+        
+        <!-- Blueprint Grid Overlay -->
+        <div class="absolute inset-0 bg-[linear-gradient(rgba(197,168,128,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(197,168,128,0.08)_1px,transparent_1px)] bg-[size:20px_20px] pointer-events-none"></div>
+        
+        <!-- Blueprint Image Unit 1 -->
+        <img id="unit-1-img" src="assets/blueprint-1.png" alt="Library Suite Floorplan" class="unit-img w-full h-full object-contain transition-all duration-300">
+        
+        <!-- Blueprint Image Unit 2 (Hidden) -->
+        <img id="unit-2-img" src="assets/blueprint-2.png" alt="Conservatory Duplex Floorplan" class="unit-img hidden w-full h-full object-contain transition-all duration-300">
+        
+        <!-- Blueprint Image Unit 3 (Hidden) -->
+        <img id="unit-3-img" src="assets/blueprint-3.png" alt="East Coach House Floorplan" class="unit-img hidden w-full h-full object-contain transition-all duration-300">
+        
+        <div class="absolute bottom-4 right-4 bg-sand border border-stone px-3 py-1.5 text-[9px] tracking-widest uppercase font-header font-bold text-brass rounded-lg">
+          Architectural Blueprint Draft (Click to Enlarge)
+        </div>
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- Blueprint Lightbox Modal -->
+  <div id="blueprint-modal" class="fixed inset-0 z-[100] bg-charcoal/95 backdrop-blur-md flex flex-col items-center justify-center hidden opacity-0 transition-opacity duration-300">
+    <button id="close-blueprint-btn" class="absolute top-6 right-6 text-sand hover:text-brass transition-colors focus:outline-none z-10" aria-label="Close Blueprint">
+      <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path>
+      </svg>
+    </button>
+    <div class="relative max-w-5xl w-full px-6 flex items-center justify-center">
+      <div class="w-full flex flex-col items-center">
+        <div class="border border-brass/20 overflow-hidden bg-forest/40 flex items-center justify-center rounded-lg max-h-[85vh] max-w-[90vw]">
+          <img id="modal-blueprint-img" src="" alt="Enlarged Blueprint" class="w-full h-auto max-h-[80vh] object-contain rounded-lg">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function selectUnit(unitId) {
+    // Hide all details
+    const details = document.querySelectorAll('.unit-detail-panel');
+    details.forEach(d => d.classList.add('hidden'));
+    
+    // Hide all blueprint images
+    const imgs = document.querySelectorAll('.unit-img');
+    imgs.forEach(s => s.classList.add('hidden'));
+    
+    // Show selected details
+    const activeDetail = document.getElementById(unitId + '-details');
+    if (activeDetail) {
+      activeDetail.classList.remove('hidden');
+    }
+    
+    // Show selected blueprint image
+    const activeImg = document.getElementById(unitId + '-img');
+    if (activeImg) {
+      activeImg.classList.remove('hidden');
+    }
+    
+    // Style all buttons back to inactive
+    const buttons = document.querySelectorAll('.unit-btn');
+    buttons.forEach(btn => {
+      btn.classList.remove('text-forest', 'font-semibold', 'border-forest');
+      btn.classList.add('text-charcoal/60', 'border-transparent');
+    });
+    
+    // Highlight active button
+    const activeBtn = document.getElementById('btn-' + unitId);
+    if (activeBtn) {
+      activeBtn.classList.remove('text-charcoal/60', 'border-transparent');
+      activeBtn.classList.add('text-forest', 'font-semibold', 'border-forest');
+    }
+  }
+
+  function openBlueprintModal() {
+    const activeImg = document.querySelector('.unit-img:not(.hidden)');
+    if (!activeImg) return;
+    
+    const modal = document.getElementById('blueprint-modal');
+    const modalImg = document.getElementById('modal-blueprint-img');
+    if (modal && modalImg) {
+      modalImg.src = activeImg.src;
+      modalImg.alt = activeImg.alt;
+      modal.classList.remove('hidden');
+      setTimeout(() => {
+        modal.classList.remove('opacity-0');
+      }, 10);
+    }
+  }
+
+  function closeBlueprintModal() {
+    const modal = document.getElementById('blueprint-modal');
+    if (modal) {
+      modal.classList.add('opacity-0');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+      }, 300);
+    }
+  }
+
+  function initBlueprintModal() {
+    const closeBtn = document.getElementById('close-blueprint-btn');
+    const modal = document.getElementById('blueprint-modal');
+    if (closeBtn) closeBtn.addEventListener('click', closeBlueprintModal);
+    if (modal) {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeBlueprintModal();
+      });
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+        closeBlueprintModal();
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initBlueprintModal);
+  } else {
+    initBlueprintModal();
+  }
+</script>

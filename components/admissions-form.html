@@ -1,0 +1,167 @@
+<!-- Admissions Query Component -->
+<section id="inquire" class="py-24 bg-forest text-sand">
+  <div class="max-w-4xl mx-auto px-6 sm:px-8">
+    
+    <!-- Header -->
+    <div class="text-center mb-16 space-y-4">
+      <span class="font-header text-xs tracking-[0.3em] uppercase text-brass font-semibold">The Admissions Query</span>
+      <h2 class="font-header text-4xl text-sand font-medium leading-tight">
+        Request Custodianship
+      </h2>
+      <p class="font-body text-sm text-sand/70 max-w-lg mx-auto leading-relaxed">
+        Admission to our off-market portfolio requires an alignment of preservation values. Please share your architectural requirements.
+      </p>
+    </div>
+    
+    <!-- Form Card with rounded-lg corners (8px) -->
+    <form class="bg-[#172b24] border border-brass/20 p-8 sm:p-12 space-y-10 shadow-lg rounded-lg" onsubmit="event.preventDefault();">
+      
+      <!-- Grid Inputs -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+        <div class="flex flex-col space-y-2">
+          <label for="name" class="font-header text-xs tracking-widest uppercase text-brass">Full Name</label>
+          <input type="text" id="name" required
+                 class="bg-transparent border-b border-sand/30 py-2.5 text-sm text-sand placeholder-sand/30 focus:outline-none focus:border-brass transition-colors duration-300 font-body">
+        </div>
+        
+        <div class="flex flex-col space-y-2">
+          <label for="email" class="font-header text-xs tracking-widest uppercase text-brass">Direct Email</label>
+          <input type="email" id="email" required
+                 class="bg-transparent border-b border-sand/30 py-2.5 text-sm text-sand placeholder-sand/30 focus:outline-none focus:border-brass transition-colors duration-300 font-body">
+        </div>
+      </div>
+      
+      <!-- Architectural Preferences Checkbox Grid -->
+      <div class="space-y-4">
+        <span class="font-header text-xs tracking-widest uppercase text-brass block">Architectural Affiliation</span>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          
+          <!-- Box 1 with rounded-lg (8px) -->
+          <label class="border border-sand/15 p-4 flex flex-col justify-between aspect-square cursor-pointer hover:border-brass/50 transition-colors duration-300 relative group select-none checkbox-label rounded-lg">
+            <input type="checkbox" name="style" value="historic" class="sr-only">
+            <!-- Tiny visual check indicator -->
+            <div class="w-3.5 h-3.5 border border-sand/30 rounded-sm self-end flex items-center justify-center transition-all duration-300 check-indicator">
+              <svg class="w-2.5 h-2.5 text-forest hidden" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"></path>
+              </svg>
+            </div>
+            <span class="font-header text-xs tracking-wider uppercase text-sand/85 group-hover:text-brass transition-colors mt-auto block select-text">
+              Historic Cotswold
+            </span>
+          </label>
+          
+          <!-- Box 2 with rounded-lg (8px) -->
+          <label class="border border-sand/15 p-4 flex flex-col justify-between aspect-square cursor-pointer hover:border-brass/50 transition-colors duration-300 relative group select-none checkbox-label rounded-lg">
+            <input type="checkbox" name="style" value="modernist" class="sr-only">
+            <div class="w-3.5 h-3.5 border border-sand/30 rounded-sm self-end flex items-center justify-center transition-all duration-300 check-indicator">
+              <svg class="w-2.5 h-2.5 text-forest hidden" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"></path>
+              </svg>
+            </div>
+            <span class="font-header text-xs tracking-wider uppercase text-sand/85 group-hover:text-brass transition-colors mt-auto block select-text">
+              Modernist Pavilion
+            </span>
+          </label>
+          
+          <!-- Box 3 with rounded-lg (8px) -->
+          <label class="border border-sand/15 p-4 flex flex-col justify-between aspect-square cursor-pointer hover:border-brass/50 transition-colors duration-300 relative group select-none checkbox-label rounded-lg">
+            <input type="checkbox" name="style" value="coastal" class="sr-only">
+            <div class="w-3.5 h-3.5 border border-sand/30 rounded-sm self-end flex items-center justify-center transition-all duration-300 check-indicator">
+              <svg class="w-2.5 h-2.5 text-forest hidden" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"></path>
+              </svg>
+            </div>
+            <span class="font-header text-xs tracking-wider uppercase text-sand/85 group-hover:text-brass transition-colors mt-auto block select-text">
+              Coastal Cliff
+            </span>
+          </label>
+          
+          <!-- Box 4 with rounded-lg (8px) -->
+          <label class="border border-sand/15 p-4 flex flex-col justify-between aspect-square cursor-pointer hover:border-brass/50 transition-colors duration-300 relative group select-none checkbox-label rounded-lg">
+            <input type="checkbox" name="style" value="preservation" class="sr-only">
+            <div class="w-3.5 h-3.5 border border-sand/30 rounded-sm self-end flex items-center justify-center transition-all duration-300 check-indicator">
+              <svg class="w-2.5 h-2.5 text-forest hidden" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"></path>
+              </svg>
+            </div>
+            <span class="font-header text-xs tracking-wider uppercase text-sand/85 group-hover:text-brass transition-colors mt-auto block select-text">
+              Restoration Project
+            </span>
+          </label>
+          
+        </div>
+      </div>
+      
+      <!-- Preservation Philosophy Statement with rounded-lg (8px) -->
+      <div class="flex flex-col space-y-2">
+        <label for="statement" class="font-header text-xs tracking-widest uppercase text-brass">Preservation & Custodianship Statement</label>
+        <textarea id="statement" rows="4" placeholder="Briefly describe your intention for the property's historical conservation..."
+                  class="bg-transparent border border-sand/20 p-4 text-sm text-sand placeholder-sand/30 focus:outline-none focus:border-brass transition-colors duration-300 font-body leading-relaxed rounded-lg"></textarea>
+      </div>
+      
+      <!-- Form Submission -->
+      <div class="text-center pt-4">
+        <button type="submit"
+                class="bg-brass text-forest hover:bg-sand hover:text-forest border border-brass px-10 py-4 font-header text-xs tracking-[0.2em] uppercase font-bold transition-all duration-300 rounded-lg">
+          Submit Admissions Query
+        </button>
+      </div>
+      
+    </form>
+  </div>
+</section>
+
+<script>
+  // Add checkbox selection style listener
+  document.addEventListener('DOMContentLoaded', () => {
+    const checkboxes = document.querySelectorAll('input[name="style"]');
+    checkboxes.forEach(input => {
+      updateCheckboxLabelStyle(input);
+      input.addEventListener('change', () => {
+        updateCheckboxLabelStyle(input);
+      });
+    });
+
+    function updateCheckboxLabelStyle(input) {
+      const label = input.closest('label');
+      if (!label) return;
+      const span = label.querySelector('span');
+      const indicator = label.querySelector('.check-indicator');
+      const checkIcon = indicator ? indicator.querySelector('svg') : null;
+      
+      if (input.checked) {
+        label.classList.remove('border-sand/15', 'text-sand');
+        label.classList.add('border-brass', 'text-brass', 'bg-[#1e362d]');
+        
+        if (span) {
+          span.classList.remove('text-sand/85', 'group-hover:text-brass');
+          span.classList.add('text-brass');
+        }
+        
+        if (indicator) {
+          indicator.classList.remove('border-sand/30');
+          indicator.classList.add('border-brass', 'bg-brass');
+        }
+        if (checkIcon) {
+          checkIcon.classList.remove('hidden');
+        }
+      } else {
+        label.classList.add('border-sand/15', 'text-sand');
+        label.classList.remove('border-brass', 'text-brass', 'bg-[#1e362d]');
+        
+        if (span) {
+          span.classList.add('text-sand/85', 'group-hover:text-brass');
+          span.classList.remove('text-brass');
+        }
+        
+        if (indicator) {
+          indicator.classList.add('border-sand/30');
+          indicator.classList.remove('border-brass', 'bg-brass');
+        }
+        if (checkIcon) {
+          checkIcon.classList.add('hidden');
+        }
+      }
+    }
+  });
+</script>

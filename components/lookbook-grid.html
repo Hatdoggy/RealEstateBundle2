@@ -1,0 +1,283 @@
+<!-- Asymmetric Lookbook Grid Component -->
+<section class="py-28 bg-sand text-charcoal">
+  <div class="max-w-7xl mx-auto px-6 sm:px-8">
+    
+    <!-- Section Title -->
+    <div class="mb-24 text-center">
+      <span class="font-header text-xs tracking-[0.3em] uppercase text-brass font-semibold block">Lookbook</span>
+      <h2 class="font-header text-4xl sm:text-5xl text-forest mt-4 font-medium tracking-tight max-w-3xl mx-auto leading-tight opacity-0 translate-y-8 gs-reveal">
+        Curated Visual Architecture
+      </h2>
+      <div class="w-12 h-[1px] bg-brass mx-auto mt-8"></div>
+    </div>
+    
+    <!-- Row 1: Asymmetric Overlap (Left Image 7 Columns, Right Narrative 5 Columns) -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center mb-36 relative">
+      <!-- Left Image Container with rounded corners -->
+      <div class="md:col-span-7 relative overflow-hidden group border border-stone cursor-pointer rounded-lg" onclick="openLookbookModal('exterior')">
+        <!-- Scale Container for Parallax Hover Effect -->
+        <div class="overflow-hidden aspect-[4/3] w-full rounded-t-lg md:rounded-lg">
+          <img src="assets/exterior.png" alt="Heritage Manor Exterior" 
+               class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06] property-card-img">
+        </div>
+        <!-- Caption -->
+        <div class="absolute bottom-4 left-4 bg-sand/90 backdrop-blur-sm border border-stone px-4 py-2 text-[10px] tracking-widest uppercase font-header text-charcoal rounded-lg">
+          I. Foundational Facade (Click to Open Gallery)
+        </div>
+      </div>
+      
+      <!-- Right Narrative Block with overlap and rounded corners -->
+      <div class="md:col-span-5 md:-ml-12 bg-sand border border-stone p-8 sm:p-12 space-y-6 relative z-10 shadow-sm md:shadow-none rounded-lg">
+        <span class="font-header text-[10px] tracking-widest uppercase text-brass font-bold">The Exterior Provenance</span>
+        <h3 class="font-header text-2xl text-forest font-semibold leading-snug">
+          Where Stone Meets Landscape
+        </h3>
+        <p class="font-body text-sm text-charcoal/75 leading-relaxed">
+          Crafted from hand-hewn local stone, the main facade rises as a monument to timeless craftsmanship. The walls, averaging two feet in thickness, naturally insulate the residence from seasonal extremes, maintaining a thermal mass that speaks to structural wisdom from generations past.
+        </p>
+        <div class="pt-2">
+          <button onclick="openLookbookModal('exterior')" class="font-header text-xs tracking-widest uppercase text-forest border-b border-forest/40 pb-1 hover:border-forest transition-colors duration-300">
+            View Gallery
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Row 2: Asymmetric Grid (Left Narrative 5 columns, Right Image 7 columns) -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center mb-36">
+      
+      <!-- Left Narrative Block -->
+      <div class="md:col-span-5 space-y-6 order-2 md:order-1 pr-0 md:pr-12">
+        <span class="font-header text-[10px] tracking-widest uppercase text-brass font-bold">The Library Archive</span>
+        <h3 class="font-header text-2xl text-forest font-semibold leading-snug">
+          A Sanctuary for Contemplation
+        </h3>
+        <p class="font-body text-sm text-charcoal/75 leading-relaxed">
+          The two-story library is lined with floor-to-ceiling mahogany shelves housing over three thousand rare folios and historical maps. Exposed original beams frame a massive wood-burning fireplace, creating an environment designed specifically for quiet reflection and literary pursuits.
+        </p>
+        <div class="pt-2">
+          <button onclick="openLookbookModal('library')" class="font-header text-xs tracking-widest uppercase text-forest border-b border-forest/40 pb-1 hover:border-forest transition-colors duration-300">
+            Explore Gallery
+          </button>
+        </div>
+      </div>
+      
+      <!-- Right Image Container with rounded corners -->
+      <div class="md:col-span-7 order-1 md:order-2 relative overflow-hidden group border border-stone cursor-pointer rounded-lg" onclick="openLookbookModal('library')">
+        <div class="overflow-hidden aspect-[4/3] w-full rounded-lg">
+          <img src="assets/library.png" alt="Heritage Manor Library" 
+               class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06] property-card-img">
+        </div>
+        <div class="absolute bottom-4 right-4 bg-sand/90 backdrop-blur-sm border border-stone px-4 py-2 text-[10px] tracking-widest uppercase font-header text-charcoal rounded-lg">
+          II. The Great Library (Click to Open Gallery)
+        </div>
+      </div>
+    </div>
+    
+    <!-- Row 3: Full Centered Grid with rounded corners (Flex layout) -->
+    <div class="max-w-5xl mx-auto border border-stone flex flex-col md:flex-row items-stretch overflow-hidden bg-forest text-sand group rounded-lg" id="folios">
+      <div class="w-full md:w-2/3 overflow-hidden aspect-[16/9] md:aspect-auto cursor-pointer" onclick="openLookbookModal('conservatory')">
+        <img src="assets/conservatory.png" alt="Heritage Conservatory" 
+             class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06] property-card-img">
+      </div>
+      <div class="w-full md:w-1/3 p-8 sm:p-12 flex flex-col justify-center bg-forest text-sand infoCont">
+        <div class="space-y-4">
+          <span class="font-header text-[10px] tracking-widest uppercase text-brass font-bold">The Glass Sanctuary</span>
+          <h3 class="font-header text-3xl text-sand font-medium leading-tight">
+            The Victorian Conservatory
+          </h3>
+          <p class="font-body text-sm text-sand/80 leading-relaxed">
+            Constructed of iron and hand-blown leaded glass, this sun-drenched structure houses rare exotic botanicals and overlooks the formal gardens below, bridging the boundary between shelter and nature.
+          </p>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+<!-- Lightbox Carousel Modal with rounded corners on image frames -->
+<div id="lookbook-modal" class="fixed inset-0 z-[100] bg-charcoal/95 backdrop-blur-md flex flex-col items-center justify-center hidden opacity-0 transition-opacity duration-300">
+  <!-- Close Button -->
+  <button id="close-modal-btn" class="absolute top-6 right-6 text-sand hover:text-brass transition-colors focus:outline-none z-10" aria-label="Close Gallery">
+    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path>
+    </svg>
+  </button>
+  
+  <!-- Main Carousel Frame -->
+  <div class="relative max-w-4xl w-full px-12 flex items-center justify-center">
+    
+    <!-- Prev Button -->
+    <button id="prev-gallery-btn" class="absolute left-4 text-sand hover:text-brass transition-colors focus:outline-none" aria-label="Previous Image">
+      <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7"></path>
+      </svg>
+    </button>
+    
+    <!-- Carousel Image & Caption -->
+    <div class="w-full flex flex-col items-center">
+      <div class="aspect-[4/3] w-full max-h-[65vh] border border-brass/20 overflow-hidden bg-forest/40 flex items-center justify-center rounded-lg">
+        <img id="modal-gallery-img" src="" alt="" class="w-full h-full object-cover transition-all duration-300 transform scale-95 opacity-0 rounded-lg">
+      </div>
+      <p id="modal-gallery-caption" class="font-header text-sm tracking-widest uppercase text-brass mt-6 text-center font-bold"></p>
+      <p id="modal-gallery-desc" class="font-body text-xs text-sand/70 mt-2 text-center max-w-lg leading-relaxed"></p>
+    </div>
+    
+    <!-- Next Button -->
+    <button id="next-gallery-btn" class="absolute right-4 text-sand hover:text-brass transition-colors focus:outline-none" aria-label="Next Image">
+      <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"></path>
+      </svg>
+    </button>
+  </div>
+  
+  <!-- Indicators / Dots -->
+  <div id="modal-gallery-dots" class="flex items-center space-x-3 mt-8">
+    <!-- Injected dynamically -->
+  </div>
+</div>
+
+<script>
+  // Lookbook Modal Carousel Data
+  const lookbookData = {
+    exterior: [
+      { src: 'assets/exterior.png', caption: 'Georgian Stonemasonry', desc: 'Crafted from hand-hewn Cotswold limestone walls built in 1784.' },
+      { src: 'assets/pavilion.png', caption: 'Modernist Sylvan Pavilion', desc: 'A minimalist glass and concrete layout option for property expansions.' },
+      { src: 'assets/coastal.png', caption: 'Clifftop Beacon View', desc: 'Coastal outlook inspiration incorporating timber framings.' }
+    ],
+    library: [
+      { src: 'assets/library.png', caption: 'The Great Library', desc: 'Two-story custom mahogany bookshelves with original oak structural logs.' },
+      { src: 'assets/conservatory.png', caption: 'The Botanical Vista', desc: 'Looking through leaded glass toward formal garden mazes.' },
+      { src: 'assets/exterior.png', caption: 'The East Wing Facade', desc: 'Historic stone detailing showing classical symmetry.' }
+    ],
+    conservatory: [
+      { src: 'assets/conservatory.png', caption: 'The Victorian Conservatory', desc: 'Iron structure housing botanical collections, bridging home and garden.' },
+      { src: 'assets/pavilion.png', caption: 'Minimalist Integration', desc: 'Clean, open-space glass structure framing surrounding pine forests.' },
+      { src: 'assets/library.png', caption: 'The Library Chamber', desc: 'Mahogany-clad reading sanctuary with exposed structural columns.' }
+    ]
+  };
+
+  let currentGallery = [];
+  let currentImgIndex = 0;
+
+  function openLookbookModal(galleryKey) {
+    currentGallery = lookbookData[galleryKey];
+    currentImgIndex = 0;
+    
+    const modal = document.getElementById('lookbook-modal');
+    if (modal) {
+      modal.classList.remove('hidden');
+      setTimeout(() => {
+        modal.classList.remove('opacity-0');
+      }, 10);
+      
+      updateModalImage();
+      renderModalDots();
+    }
+  }
+
+  function closeLookbookModal() {
+    const modal = document.getElementById('lookbook-modal');
+    if (modal) {
+      modal.classList.add('opacity-0');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+      }, 300);
+    }
+  }
+
+  function updateModalImage() {
+    const img = document.getElementById('modal-gallery-img');
+    const caption = document.getElementById('modal-gallery-caption');
+    const desc = document.getElementById('modal-gallery-desc');
+    const item = currentGallery[currentImgIndex];
+    
+    if (img && item) {
+      img.classList.remove('scale-100', 'opacity-100');
+      img.classList.add('scale-95', 'opacity-0');
+      
+      setTimeout(() => {
+        img.src = item.src;
+        img.alt = item.caption;
+        caption.innerText = item.caption;
+        desc.innerText = item.desc;
+        
+        img.classList.remove('scale-95', 'opacity-0');
+        img.classList.add('scale-100', 'opacity-100');
+      }, 200);
+    }
+    
+    updateDots();
+  }
+
+  function renderModalDots() {
+    const container = document.getElementById('modal-gallery-dots');
+    if (container) {
+      container.innerHTML = '';
+      currentGallery.forEach((_, index) => {
+        const dot = document.createElement('button');
+        dot.className = `w-2 h-2 rounded-full transition-all duration-300 focus:outline-none ${index === currentImgIndex ? 'bg-brass w-4' : 'bg-sand/35'}`;
+        dot.setAttribute('aria-label', `Go to slide ${index + 1}`);
+        dot.addEventListener('click', () => {
+          currentImgIndex = index;
+          updateModalImage();
+        });
+        container.appendChild(dot);
+      });
+    }
+  }
+
+  function updateDots() {
+    const dots = document.querySelectorAll('#modal-gallery-dots button');
+    dots.forEach((dot, index) => {
+      if (index === currentImgIndex) {
+        dot.className = 'w-4 h-2 rounded-full bg-brass transition-all duration-300 focus:outline-none';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-sand/35 transition-all duration-300 focus:outline-none';
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const prevBtn = document.getElementById('prev-gallery-btn');
+    const nextBtn = document.getElementById('next-gallery-btn');
+    const closeBtn = document.getElementById('close-modal-btn');
+    const modal = document.getElementById('lookbook-modal');
+    
+    if (prevBtn) {
+      prevBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        currentImgIndex = (currentImgIndex - 1 + currentGallery.length) % currentGallery.length;
+        updateModalImage();
+      });
+    }
+    
+    if (nextBtn) {
+      nextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        currentImgIndex = (currentImgIndex + 1) % currentGallery.length;
+        updateModalImage();
+      });
+    }
+    
+    if (closeBtn) {
+      closeBtn.addEventListener('click', closeLookbookModal);
+    }
+    
+    if (modal) {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          closeLookbookModal();
+        }
+      });
+    }
+    
+    // Add escape key to close modal
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+        closeLookbookModal();
+      }
+    });
+  });
+</script>

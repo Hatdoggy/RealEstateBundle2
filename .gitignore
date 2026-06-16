@@ -1,0 +1,12 @@
+# OS Files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.swp
+
+# Visual checks output
+documentation/visual_checks/

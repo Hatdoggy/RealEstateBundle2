@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pre-Construction Heritage Launch - The Heritage Collection</title>
+  <meta name="description" content="The classic residence launch for historic restorations, featuring milestone timelines and interactive unit layout selectors.">
+  
+  <!-- Fonts & Core Scripts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sand: '#f9f6f0',
+            charcoal: '#1a1a1a',
+            forest: '#1e362d',
+            brass: '#c5a880',
+            stone: '#e5ded4'
+          },
+          fontFamily: {
+            header: ['Futura', 'Jost', 'sans-serif'],
+            body: ['Roboto', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- GSAP & ThreeJS CDNs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  
+  <style>
+    .bg-sand { background-color: #f9f6f0; }
+    .text-charcoal { color: #1a1a1a; }
+  </style>
+</head>
+<body class="bg-sand text-charcoal font-body antialiased overflow-x-hidden">
+
+  <!-- Navbar -->
+  <header class="w-full bg-sand/90 backdrop-blur-md border-b border-stone sticky top-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 py-5 flex items-center justify-between">
+      <a href="index.html" class="flex items-center">
+        <img src="assets/logo.png" alt="The Heritage Collection Logo" class="h-8 md:h-10 w-auto object-contain">
+      </a>
+      <nav class="hidden md:flex items-center space-x-10">
+        <a href="index.html" class="font-header text-xs tracking-widest uppercase text-charcoal/80 hover:text-forest transition-colors duration-300">
+          The Portfolio
+        </a>
+        <a href="brokerage-hub.html" class="font-header text-xs tracking-widest uppercase text-charcoal/80 hover:text-forest transition-colors duration-300">
+          Brokerage Hub
+        </a>
+        <a href="pre-construction-heritage.html" class="font-header text-xs tracking-widest uppercase text-forest font-bold border-b border-forest/30 pb-0.5">
+          Pre-Construction
+        </a>
+      </nav>
+      <div class="flex items-center space-x-4">
+        <a href="#inquire" class="hidden sm:inline-block border border-forest px-6 py-2.5 font-header text-xs tracking-widest uppercase text-forest hover:bg-forest hover:text-sand transition-all duration-300 rounded-lg">
+          Inquire
+        </a>
+        <button id="mobile-menu-btn" class="md:hidden text-charcoal hover:text-forest focus:outline-none" aria-label="Toggle Navigation">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Navigation Drawer with transitions & rounded corners -->
+    <div id="mobile-menu" class="md:hidden bg-sand border-b border-stone w-full absolute left-0 py-6 px-8 space-y-4 shadow-sm opacity-0 -translate-y-4 pointer-events-none transition-all duration-300 ease-in-out z-40 rounded-b-lg">
+      <a href="index.html" class="block font-header text-xs tracking-widest uppercase text-charcoal hover:text-forest py-2">
+        The Portfolio
+      </a>
+      <a href="brokerage-hub.html" class="block font-header text-xs tracking-widest uppercase text-forest py-2">
+        Brokerage Hub
+      </a>
+      <a href="pre-construction-heritage.html" class="block font-header text-xs tracking-widest uppercase text-charcoal hover:text-forest py-2">
+        Pre-Construction
+      </a>
+      <a href="#inquire" class="block text-center border border-forest px-6 py-2.5 font-header text-xs tracking-widest uppercase text-forest hover:bg-forest hover:text-sand transition-all duration-300 mt-4 rounded-lg">
+        Inquire
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section with Parent Background and Overlay ThreeJS Canvas -->
+  <section class="relative h-[70vh] flex items-center justify-center text-center overflow-hidden bg-forest">
+    <!-- ThreeJS Canvas Container with lowered opacity -->
+    <div id="three-hero-container" class="absolute inset-0 z-0 opacity-30"></div>
+    <div class="absolute inset-0 bg-forest/20 z-10 pointer-events-none"></div>
+    
+    <div class="relative z-20 max-w-4xl px-6 space-y-6 select-none text-sand">
+      <span class="font-header text-xs tracking-[0.45em] uppercase text-brass font-semibold block">
+        The Classic Residence Launch
+      </span>
+      <h1 class="font-header text-5xl sm:text-7xl tracking-tight leading-none font-medium text-sand gs-reveal">
+        Restoration Launches
+      </h1>
+      <div class="w-16 h-[1px] bg-brass mx-auto mt-6"></div>
+      <p class="font-body text-sm sm:text-base text-sand/80 max-w-xl mx-auto leading-relaxed tracking-wider">
+        Active historical preservation and modern unit layouts.
+      </p>
+    </div>
+  </section>
+
+  <!-- Narrative Overview Section -->
+  <section class="py-28 bg-sand border-b border-stone">
+    <div class="max-w-4xl mx-auto px-6 sm:px-8 text-center space-y-8">
+      <span class="font-header text-xs tracking-[0.25em] uppercase text-brass font-bold">The Launch Overview</span>
+      <h2 class="font-header text-3xl sm:text-5xl text-forest font-semibold leading-snug max-w-xl mx-auto gs-reveal">
+        Classic Reimagining
+      </h2>
+      <p class="font-body text-base sm:text-lg text-charcoal/85 leading-relaxed max-w-2xl mx-auto text-left sm:text-justify pt-4">
+        Our restorations combine historic structural shells with invisible smart technology and low-impact layouts. By retrofitting original timbers and masonry envelopes with state-of-the-art climate networks and geothermal heat loops, we ensure that historic character resides side-by-side with modern functionality.
+      </p>
+    </div>
+  </section>
+
+  <!-- Restoration Milestones (Timeline Component with rounded corners) -->
+  <section class="py-24 bg-sand text-charcoal border-b border-stone">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8">
+      <div class="mb-20 max-w-2xl">
+        <span class="font-header text-xs tracking-[0.3em] uppercase text-brass font-semibold">Active Restorations</span>
+        <h2 class="font-header text-4xl sm:text-5xl text-forest mt-3 font-medium leading-tight gs-reveal">
+          Restoration Milestones
+        </h2>
+        <p class="font-body text-sm text-charcoal/70 mt-6 leading-relaxed">
+          Our historic restorations follow strict preservation protocols. Explore the status of current phases at the Stoneleigh East Pavilion.
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <!-- Left buttons with rounded corners -->
+        <div class="lg:col-span-5 space-y-4">
+          <button onclick="selectPhase('phase-1')" id="btn-phase-1" class="phase-btn w-full text-left p-6 border border-brass bg-[#f1ede6] transition-all duration-300 flex items-center justify-between group rounded-lg">
+            <div class="space-y-1">
+              <span class="font-header text-[10px] tracking-widest uppercase text-brass font-bold">Phase 01</span>
+              <h3 class="font-header text-lg text-forest font-semibold group-hover:text-brass transition-colors">Curation & Survey</h3>
+            </div>
+            <span class="font-body text-xs text-brass border border-brass px-2.5 py-1 uppercase tracking-widest bg-sand rounded-lg">Complete</span>
+          </button>
+          <button onclick="selectPhase('phase-2')" id="btn-phase-2" class="phase-btn w-full text-left p-6 border border-stone bg-transparent hover:bg-[#f1ede6] transition-all duration-300 flex items-center justify-between group rounded-lg">
+            <div class="space-y-1">
+              <span class="font-header text-[10px] tracking-widest uppercase text-charcoal/50">Phase 02</span>
+              <h3 class="font-header text-lg text-forest font-semibold group-hover:text-brass transition-colors">Structural Stabilisation</h3>
+            </div>
+            <span class="font-body text-xs text-forest border border-forest px-2.5 py-1 uppercase tracking-widest bg-transparent rounded-lg">Active</span>
+          </button>
+          <button onclick="selectPhase('phase-3')" id="btn-phase-3" class="phase-btn w-full text-left p-6 border border-stone bg-transparent hover:bg-[#f1ede6] transition-all duration-300 flex items-center justify-between group rounded-lg">
+            <div class="space-y-1">
+              <span class="font-header text-[10px] tracking-widest uppercase text-charcoal/50">Phase 03</span>
+              <h3 class="font-header text-lg text-forest font-semibold group-hover:text-brass transition-colors">Timber & Masonry Care</h3>
+            </div>
+            <span class="font-body text-xs text-charcoal/40 border border-stone px-2.5 py-1 uppercase tracking-widest bg-transparent rounded-lg">Pending</span>
+          </button>
+          <button onclick="selectPhase('phase-4')" id="btn-phase-4" class="phase-btn w-full text-left p-6 border border-stone bg-transparent hover:bg-[#f1ede6] transition-all duration-300 flex items-center justify-between group rounded-lg">
+            <div class="space-y-1">
+              <span class="font-header text-[10px] tracking-widest uppercase text-charcoal/50">Phase 04</span>
+              <h3 class="font-header text-lg text-forest font-semibold group-hover:text-brass transition-colors">Modernist Integration</h3>
+            </div>
+            <span class="font-body text-xs text-charcoal/40 border border-stone px-2.5 py-1 uppercase tracking-widest bg-transparent rounded-lg">Pending</span>
+          </button>
+        </div>
+        
+        <!-- Right info with rounded corners -->
+        <div class="lg:col-span-7 bg-[#f5f1ea] border border-stone p-8 sm:p-12 min-h-[350px] flex flex-col justify-between relative overflow-hidden rounded-lg">
+          <div id="phase-details-container">
+            <div id="phase-1-details" class="phase-detail-panel space-y-6 transition-all duration-300">
+              <div class="flex items-center justify-between border-b border-stone pb-4">
+                <span class="font-header text-xs tracking-widest uppercase text-brass font-bold">Survey Stage</span>
+                <span class="font-body text-sm text-charcoal/60">Q1 2026 - Q2 2026</span>
+              </div>
+              <h4 class="font-header text-2xl text-forest font-semibold">Curation, Archival Research & Deep Site Survey</h4>
+              <p class="font-body text-sm text-charcoal/75 leading-relaxed">
+                Before a single stone was touched, architectural historians researched historical deeds, blueprint fragments, and correspondence dating back to 1784. Ground-penetrating radar scanned the foundation lines to confirm structural alignment, and local stonemasons cataloged original stone blocks for precise conservation reuse.
+              </p>
+              <div class="grid grid-cols-2 gap-6 pt-4 text-xs font-body text-charcoal/70">
+                <div>
+                  <strong class="block text-forest uppercase tracking-wider font-header mb-1 text-[10px]">Primary Focus</strong>
+                  Archival authenticity & foundation survey.
+                </div>
+                <div>
+                  <strong class="block text-forest uppercase tracking-wider font-header mb-1 text-[10px]">Materials Cataloged</strong>
+                  Cotswold limestone, hand-hewn oak beams.
+                </div>
+              </div>
+            </div>
+            
+            <div id="phase-2-details" class="phase-detail-panel hidden space-y-6 transition-all duration-300">
+              <div class="flex items-center justify-between border-b border-stone pb-4">
+                <span class="font-header text-xs tracking-widest uppercase text-brass font-bold">Stabilisation Stage</span>
+                <span class="font-body text-sm text-charcoal/60">Q3 2026 (In Progress)</span>
+              </div>
+              <h4 class="font-header text-2xl text-forest font-semibold">Foundation Underpinning & Structural Support</h4>
+              <p class="font-body text-sm text-charcoal/75 leading-relaxed">
+                This critical stage involves introducing high-pressure lime-based grout underneath settling masonry walls to consolidate the earth. Steel tieback rods are being installed across the library timber joists to arrest outward wall deflection, preserving the historic shell while guaranteeing safety for generations.
+              </p>
+              <div class="grid grid-cols-2 gap-6 pt-4 text-xs font-body text-charcoal/70">
+                <div>
+                  <strong class="block text-forest uppercase tracking-wider font-header mb-1 text-[10px]">Primary Focus</strong>
+                  Seismic stability & masonry consolidation.
+                </div>
+                <div>
+                  <strong class="block text-forest uppercase tracking-wider font-header mb-1 text-[10px]">Key Additions</strong>
+                  Micro-piles, hydraulic lime injections.
+                </div>
+              </div>
+            </div>
+            
+            <div id="phase-3-details" class="phase-detail-panel hidden space-y-6 transition-all duration-300">
+              <div class="flex items-center justify-between border-b border-stone pb-4">
+                <span class="font-header text-xs tracking-widest uppercase text-brass font-bold">Conservation Stage</span>
+                <span class="font-body text-sm text-charcoal/60">Q4 2026 (Scheduled)</span>
+              </div>
+              <h4 class="font-header text-2xl text-forest font-semibold">Limestone Re-pointing & Timber Joinery Repair</h4>
+              <p class="font-body text-sm text-charcoal/75 leading-relaxed">
+                Stonemasons will remove failing portland-cement mortar from 1950s repairs and replace it with breathable hot-lime mortar matching the color and composition of the original 18th-century mix. Damaged timber beam segments will receive oak-spli joint restorations, retaining the old structural logs.
+              </p>
+              <div class="grid grid-cols-2 gap-6 pt-4 text-xs font-body text-charcoal/70">
+                <div>
+                  <strong class="block text-forest uppercase tracking-wider font-header mb-1 text-[10px]">Primary Focus</strong>
+                  Breathable mortar work & timber joinery.
+                </div>
+                <div>
+                  <strong class="block text-forest uppercase tracking-wider font-header mb-1 text-[10px]">Key Formulas</strong>
+                  Hot-mixed lime, local calcified aggregates.
+                </div>
+              </div>
+            </div>
+            
+            <div id="phase-4-details" class="phase-detail-panel hidden space-y-6 transition-all duration-300">
+              <div class="flex items-center justify-between border-b border-stone pb-4">
+                <span class="font-header text-xs tracking-widest uppercase text-brass font-bold">Modernisation Stage</span>
+                <span class="font-body text-sm text-charcoal/60">Q1 2027 (Scheduled)</span>
+              </div>
+              <h4 class="font-header text-2xl text-forest font-semibold">Invisible Smart-Grid Integration & Geothermal Loop</h4>
+              <p class="font-body text-sm text-charcoal/75 leading-relaxed">
+                Integrating 21st-century infrastructure without compromising historic visual fabric. Underfloor heating will be laid beneath recovered lime-washed flagstones. Power and high-speed fiber lines will be threaded through custom hollow wood baseboards, connected to a quiet geothermal field under the lawn.
+              </p>
+              <div class="grid grid-cols-2 gap-6 pt-4 text-xs font-body text-charcoal/70">
+                <div>
+                  <strong class="block text-forest uppercase tracking-wider font-header mb-1 text-[10px]">Primary Focus</strong>
+                  Invisible climate control & smart systems.
+                </div>
+                <div>
+                  <strong class="block text-forest uppercase tracking-wider font-header mb-1 text-[10px]">Technology</strong>
+                  Under-floor geothermal hydronic system.
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="mt-8 pt-4 border-t border-stone">
+            <div class="flex items-center justify-between text-xs font-body text-charcoal/60 mb-2">
+              <span>Overall Project Progress</span>
+              <span id="progress-percent">45%</span>
+            </div>
+            <div class="w-full bg-[#e3ded5] h-1 rounded-full overflow-hidden">
+              <div id="progress-fill" class="bg-brass h-1 transition-all duration-500 rounded-full" style="width: 45%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Unit Blueprint Selector (Unit Viewer Component with rounded corners) -->
+  <section class="py-24 bg-sand text-charcoal">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8">
+      <div class="mb-16">
+        <span class="font-header text-xs tracking-[0.3em] uppercase text-brass font-semibold">The Residences</span>
+        <h2 class="font-header text-4xl sm:text-5xl text-forest mt-3 font-medium leading-tight gs-reveal">
+          Bespoke Floorplans
+        </h2>
+        <p class="font-body text-sm text-charcoal/70 mt-6 leading-relaxed max-w-xl">
+          Each residence features unique historic volumes and layout geometry. Select a unit below to review architectural blueprints and core parameters.
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5 space-y-8">
+          <div class="border-l border-stone space-y-2 pl-4">
+            <button onclick="selectUnit('unit-1')" id="btn-unit-1" class="unit-btn block text-left w-full py-2 font-header text-sm tracking-wider text-forest font-semibold border-l-2 border-forest -ml-[18px] pl-4 transition-all duration-300">
+              Residence 01: The Library Suite
+            </button>
+            <button onclick="selectUnit('unit-2')" id="btn-unit-2" class="unit-btn block text-left w-full py-2 font-header text-sm tracking-wider text-charcoal/60 hover:text-forest border-l-2 border-transparent -ml-[18px] pl-4 transition-all duration-300">
+              Residence 02: The Conservatory Duplex
+            </button>
+            <button onclick="selectUnit('unit-3')" id="btn-unit-3" class="unit-btn block text-left w-full py-2 font-header text-sm tracking-wider text-charcoal/60 hover:text-forest border-l-2 border-transparent -ml-[18px] pl-4 transition-all duration-300">
+              Residence 03: The East Coach House
+            </button>
+          </div>
+          
+          <div>
+            <div id="unit-1-details" class="unit-detail-panel space-y-6">
+              <h3 class="font-header text-2xl text-forest font-semibold">The Great Library Suite</h3>
+              <p class="font-body text-sm text-charcoal/70 leading-relaxed">
+                Occupying the original library wing, this duplex residence is centered around the double-height fireplace hearth and floor-to-ceiling mahogany bookshelves. Custom spiral iron stairs lead to a mezzanine reading balcony.
+              </p>
+              <table class="w-full text-left font-body text-xs border-t border-b border-stone py-4">
+                <tr class="border-b border-stone/50"><td class="py-2.5 font-header uppercase tracking-wider text-brass text-[10px]">Total Area</td><td class="py-2.5 text-right font-medium">3,450 SQ FT / 320 SQ M</td></tr>
+                <tr class="border-b border-stone/50"><td class="py-2.5 font-header uppercase tracking-wider text-brass text-[10px]">Bedrooms</td><td class="py-2.5 text-right font-medium">2 Suites + Mezzanine</td></tr>
+                <tr><td class="py-2.5 font-header uppercase tracking-wider text-brass text-[10px]">Historic Element</td><td class="py-2.5 text-right font-medium">Original 1784 Stone Hearth</td></tr>
+              </table>
+            </div>
+            
+            <div id="unit-2-details" class="unit-detail-panel hidden space-y-6">
+              <h3 class="font-header text-2xl text-forest font-semibold">The Conservatory Duplex</h3>
+              <p class="font-body text-sm text-charcoal/70 leading-relaxed">
+                Encompassing the botanical glass conservatory and the west wing gardens, this bright home merges grand historic iron framing with private lawn layouts and modern kitchen extensions.
+              </p>
+              <table class="w-full text-left font-body text-xs border-t border-b border-stone py-4">
+                <tr class="border-b border-stone/50"><td class="py-2.5 font-header uppercase tracking-wider text-brass text-[10px]">Total Area</td><td class="py-2.5 text-right font-medium">4,120 SQ FT / 382 SQ M</td></tr>
+                <tr class="border-b border-stone/50"><td class="py-2.5 font-header uppercase tracking-wider text-brass text-[10px]">Bedrooms</td><td class="py-2.5 text-right font-medium">3 Suites + Private Garden</td></tr>
+                <tr><td class="py-2.5 font-header uppercase tracking-wider text-brass text-[10px]">Historic Element</td><td class="py-2.5 text-right font-medium">Victorian Wrought-Iron Conservatory</td></tr>
+              </table>
+            </div>
+            
+            <div id="unit-3-details" class="unit-detail-panel hidden space-y-6">
+              <h3 class="font-header text-2xl text-forest font-semibold">The East Coach House</h3>
+              <p class="font-body text-sm text-charcoal/70 leading-relaxed">
+                A standalone stone residence based on the original 18th-century coach house. Fully detached, it features exposed hand-hewn oak roof timbers and a private gated courtyard for exceptional security and isolation.
+              </p>
+              <table class="w-full text-left font-body text-xs border-t border-b border-stone py-4">
+                <tr class="border-b border-stone/50"><td class="py-2.5 font-header uppercase tracking-wider text-brass text-[10px]">Total Area</td><td class="py-2.5 text-right font-medium">2,890 SQ FT / 268 SQ M</td></tr>
+                <tr class="border-b border-stone/50"><td class="py-2.5 font-header uppercase tracking-wider text-brass text-[10px]">Bedrooms</td><td class="py-2.5 text-right font-medium">2 Suites + Gated Court</td></tr>
+                <tr><td class="py-2.5 font-header uppercase tracking-wider text-brass text-[10px]">Historic Element</td><td class="py-2.5 text-right font-medium">Exposed Structural Oak Trusses</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Blueprint container with rounded corners -->
+        <div class="lg:col-span-7 bg-[#f2eede] border border-stone p-8 sm:p-12 aspect-[4/3] flex items-center justify-center relative shadow-inner overflow-hidden group rounded-lg cursor-zoom-in" onclick="openBlueprintModal()">
+          <div class="absolute inset-0 bg-[linear-gradient(rgba(197,168,128,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(197,168,128,0.08)_1px,transparent_1px)] bg-[size:20px_20px] pointer-events-none border-radius-inherit"></div>
+          
+          <!-- Blueprint Image Unit 1 -->
+          <img id="unit-1-img" src="assets/blueprint-1.png" alt="Library Suite Floorplan" class="unit-img w-full h-full object-contain transition-all duration-300">
+          
+          <!-- Blueprint Image Unit 2 (Hidden) -->
+          <img id="unit-2-img" src="assets/blueprint-2.png" alt="Conservatory Duplex Floorplan" class="unit-img hidden w-full h-full object-contain transition-all duration-300">
+          
+          <!-- Blueprint Image Unit 3 (Hidden) -->
+          <img id="unit-3-img" src="assets/blueprint-3.png" alt="East Coach House Floorplan" class="unit-img hidden w-full h-full object-contain transition-all duration-300">
+          
+          <div class="absolute bottom-4 right-4 bg-sand border border-stone px-3 py-1.5 text-[9px] tracking-widest uppercase font-header font-bold text-brass rounded-lg">
+            Architectural Blueprint Draft (Click to Enlarge)
+          </div>
+        </div>
+      </div>
+
+      <!-- Blueprint Lightbox Modal -->
+      <div id="blueprint-modal" class="fixed inset-0 z-[100] bg-charcoal/95 backdrop-blur-md flex flex-col items-center justify-center hidden opacity-0 transition-opacity duration-300">
+        <button id="close-blueprint-btn" class="absolute top-6 right-6 text-sand hover:text-brass transition-colors focus:outline-none z-10" aria-label="Close Blueprint">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+        <div class="relative max-w-5xl w-full px-6 flex items-center justify-center">
+          <div class="w-full flex flex-col items-center">
+            <div class="border border-brass/20 overflow-hidden bg-forest/40 flex items-center justify-center rounded-lg max-h-[85vh] max-w-[90vw]">
+              <img id="modal-blueprint-img" src="" alt="Enlarged Blueprint" class="w-full h-auto max-h-[80vh] object-contain rounded-lg">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- admissions query (Form Component with Custom Styled Checkbox Labels & rounded corners) -->
+  <section id="inquire" class="py-24 bg-forest text-sand">
+    <div class="max-w-4xl mx-auto px-6 sm:px-8">
+      <div class="text-center mb-16 space-y-4">
+        <span class="font-header text-xs tracking-[0.3em] uppercase text-brass font-semibold">The Admissions Query</span>
+        <h2 class="font-header text-4xl text-sand font-medium leading-tight">Request Custodianship</h2>
+        <p class="font-body text-sm text-sand/70 max-w-lg mx-auto leading-relaxed">
+          Admission to our off-market portfolio requires an alignment of preservation values. Please share your architectural requirements.
+        </p>
+      </div>
+      <form class="bg-[#172b24] border border-brass/20 p-8 sm:p-12 space-y-10 shadow-lg rounded-lg" onsubmit="event.preventDefault();">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+          <div class="flex flex-col space-y-2">
+            <label for="name" class="font-header text-xs tracking-widest uppercase text-brass">Full Name</label>
+            <input type="text" id="name" required class="bg-transparent border-b border-sand/30 py-2.5 text-sm text-sand focus:outline-none focus:border-brass font-body">
+          </div>
+          <div class="flex flex-col space-y-2">
+            <label for="email" class="font-header text-xs tracking-widest uppercase text-brass">Direct Email</label>
+            <input type="email" id="email" required class="bg-transparent border-b border-sand/30 py-2.5 text-sm text-sand focus:outline-none focus:border-brass font-body">
+          </div>
+        </div>
+        <div class="space-y-4">
+          <span class="font-header text-xs tracking-widest uppercase text-brass block">Architectural Affiliation</span>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <label class="border border-sand/15 p-4 flex flex-col justify-between aspect-square cursor-pointer hover:border-brass/50 transition-colors duration-300 relative group select-none checkbox-label rounded-lg">
+              <input type="checkbox" name="style" value="historic" class="sr-only">
+              <div class="w-3.5 h-3.5 border border-sand/30 rounded-sm self-end flex items-center justify-center transition-all duration-300 check-indicator">
+                <svg class="w-2.5 h-2.5 text-forest hidden" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"></path>
+                </svg>
+              </div>
+              <span class="font-header text-xs tracking-wider uppercase text-sand/85 group-hover:text-brass transition-colors mt-auto block select-text">Historic Cotswold</span>
+            </label>
+            <label class="border border-sand/15 p-4 flex flex-col justify-between aspect-square cursor-pointer hover:border-brass/50 transition-colors duration-300 relative group select-none checkbox-label rounded-lg">
+              <input type="checkbox" name="style" value="modernist" class="sr-only">
+              <div class="w-3.5 h-3.5 border border-sand/30 rounded-sm self-end flex items-center justify-center transition-all duration-300 check-indicator">
+                <svg class="w-2.5 h-2.5 text-forest hidden" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"></path>
+                </svg>
+              </div>
+              <span class="font-header text-xs tracking-wider uppercase text-sand/85 group-hover:text-brass transition-colors mt-auto block select-text">Modernist Pavilion</span>
+            </label>
+            <label class="border border-sand/15 p-4 flex flex-col justify-between aspect-square cursor-pointer hover:border-brass/50 transition-colors duration-300 relative group select-none checkbox-label rounded-lg">
+              <input type="checkbox" name="style" value="coastal" class="sr-only">
+              <div class="w-3.5 h-3.5 border border-sand/30 rounded-sm self-end flex items-center justify-center transition-all duration-300 check-indicator">
+                <svg class="w-2.5 h-2.5 text-forest hidden" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"></path>
+                </svg>
+              </div>
+              <span class="font-header text-xs tracking-wider uppercase text-sand/85 group-hover:text-brass transition-colors mt-auto block select-text">Coastal Cliff</span>
+            </label>
+            <label class="border border-sand/15 p-4 flex flex-col justify-between aspect-square cursor-pointer hover:border-brass/50 transition-colors duration-300 relative group select-none checkbox-label rounded-lg">
+              <input type="checkbox" name="style" value="preservation" class="sr-only">
+              <div class="w-3.5 h-3.5 border border-sand/30 rounded-sm self-end flex items-center justify-center transition-all duration-300 check-indicator">
+                <svg class="w-2.5 h-2.5 text-forest hidden" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"></path>
+                </svg>
+              </div>
+              <span class="font-header text-xs tracking-wider uppercase text-sand/85 group-hover:text-brass transition-colors mt-auto block select-text">Restoration Project</span>
+            </label>
+          </div>
+        </div>
+        <div class="flex flex-col space-y-2">
+          <label for="statement" class="font-header text-xs tracking-widest uppercase text-brass">Preservation & Custodianship Statement</label>
+          <textarea id="statement" rows="4" placeholder="Briefly describe your intention for the property's historical conservation..." class="bg-transparent border border-sand/20 p-4 text-sm text-sand focus:outline-none focus:border-brass font-body leading-relaxed rounded-lg"></textarea>
+        </div>
+        <div class="text-center pt-4">
+          <button type="submit" class="bg-brass text-forest hover:bg-sand hover:text-forest border border-brass px-10 py-4 font-header text-xs tracking-[0.2em] uppercase font-bold transition-all duration-300 rounded-lg">
+            Submit Admissions Query
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-forest text-sand/90 py-20 border-t border-brass/20">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8">
+      <div class="md:col-span-4 space-y-6">
+        <div class="flex flex-col">
+          <span class="font-header text-sm tracking-[0.3em] uppercase text-brass font-semibold">THE HERITAGE</span>
+          <span class="font-header text-xs tracking-[0.45em] uppercase text-sand/50 mt-1">COLLECTION</span>
+        </div>
+        <p class="font-body text-sm text-sand/70 leading-relaxed max-w-sm">
+          Curating architectural legacies and historic residences for generations. We honor provenance, craft, and architectural integrity in every acquisition.
+        </p>
+      </div>
+      <div class="md:col-span-4 grid grid-cols-2 gap-8">
+        <div class="space-y-4">
+          <h4 class="font-header text-xs tracking-widest uppercase text-brass font-medium">The Portfolio</h4>
+          <ul class="space-y-2.5 font-body text-sm text-sand/65">
+            <li><a href="index.html" class="hover:text-brass transition-colors duration-300">Historic Manors</a></li>
+            <li><a href="index.html" class="hover:text-brass transition-colors duration-300">Modern Pavilions</a></li>
+            <li><a href="pre-construction-heritage.html" class="hover:text-brass transition-colors duration-300">Restorations</a></li>
+          </ul>
+        </div>
+        <div class="space-y-4">
+          <h4 class="font-header text-xs tracking-widest uppercase text-brass font-medium">The Boutique</h4>
+          <ul class="space-y-2.5 font-body text-sm text-sand/65">
+            <li><a href="brokerage-hub.html" class="hover:text-brass transition-colors duration-300">Our Founder</a></li>
+            <li><a href="brokerage-hub.html" class="hover:text-brass transition-colors duration-300">Admissions Query</a></li>
+            <li><a href="pre-construction-heritage.html" class="hover:text-brass transition-colors duration-300">Milestones</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="md:col-span-4 space-y-6">
+        <h4 class="font-header text-xs tracking-widest uppercase text-brass font-medium">The Heritage Dispatch</h4>
+        <p class="font-body text-sm text-sand/70 leading-relaxed">
+          Subscribe to receive private lookbooks, architectural essays, and off-market heritage offerings.
+        </p>
+        <form class="flex flex-col sm:flex-row gap-3">
+          <input type="email" placeholder="Enter your email" required class="bg-transparent border border-sand/30 px-4 py-2 text-sm text-sand placeholder-sand/40 focus:outline-none focus:border-brass flex-grow font-body rounded-lg">
+          <button type="submit" class="bg-brass text-forest hover:bg-sand hover:text-forest px-6 py-2 text-xs tracking-widest uppercase font-header font-semibold transition-all duration-300 rounded-lg">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 mt-16 pt-8 border-t border-sand/10 flex flex-col md:flex-row items-center justify-between gap-6">
+      <p class="font-body text-xs text-sand/55 text-center md:text-left">&copy; 2026 The Heritage Collection. All architectural properties are subject to historical protection covenants.</p>
+      <div class="flex items-center space-x-6 text-xs text-sand/55 font-body">
+        <a href="#" class="hover:text-brass transition-colors duration-300">Licensing</a>
+        <a href="#" class="hover:text-brass transition-colors duration-300">Privacy Policy</a>
+        <a href="#" class="hover:text-brass transition-colors duration-300">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactivity Scripts -->
+  <script>
+    // 1. Mobile Menu Toggle with transitions
+    document.addEventListener('DOMContentLoaded', () => {
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      if (btn && menu) {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = !menu.classList.contains('pointer-events-none');
+          if (isOpen) {
+            menu.classList.add('opacity-0', '-translate-y-4', 'pointer-events-none');
+            menu.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+          } else {
+            menu.classList.remove('opacity-0', '-translate-y-4', 'pointer-events-none');
+            menu.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+          }
+        });
+        document.addEventListener('click', (e) => {
+          if (!menu.contains(e.target) && e.target !== btn) {
+            menu.classList.add('opacity-0', '-translate-y-4', 'pointer-events-none');
+            menu.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+          }
+        });
+      }
+    });
+
+    // 2. Custom Checkbox Label toggles
+    document.addEventListener('DOMContentLoaded', () => {
+      const checkboxes = document.querySelectorAll('input[name="style"]');
+      checkboxes.forEach(input => {
+        updateLabelStyle(input);
+        input.addEventListener('change', () => updateLabelStyle(input));
+      });
+      function updateLabelStyle(input) {
+        const label = input.closest('label');
+        if (!label) return;
+        const span = label.querySelector('span');
+        const indicator = label.querySelector('.check-indicator');
+        const checkIcon = indicator ? indicator.querySelector('svg') : null;
+        
+        if (input.checked) {
+          label.classList.remove('border-sand/15', 'text-sand');
+          label.classList.add('border-brass', 'text-brass', 'bg-[#1e362d]');
+          if (span) {
+            span.classList.remove('text-sand/85', 'group-hover:text-brass');
+            span.classList.add('text-brass');
+          }
+          if (indicator) {
+            indicator.classList.remove('border-sand/30');
+            indicator.classList.add('border-brass', 'bg-brass');
+          }
+          if (checkIcon) checkIcon.classList.remove('hidden');
+        } else {
+          label.classList.add('border-sand/15', 'text-sand');
+          label.classList.remove('border-brass', 'text-brass', 'bg-[#1e362d]');
+          if (span) {
+            span.classList.add('text-sand/85', 'group-hover:text-brass');
+            span.classList.remove('text-brass');
+          }
+          if (indicator) {
+            indicator.classList.add('border-sand/30');
+            indicator.classList.remove('border-brass', 'bg-brass');
+          }
+          if (checkIcon) checkIcon.classList.add('hidden');
+        }
+      }
+    });
+
+    // 3. Milestone switcher
+    function selectPhase(phaseId) {
+      const panels = document.querySelectorAll('.phase-detail-panel');
+      panels.forEach(p => p.classList.add('hidden'));
+      
+      const selectedPanel = document.getElementById(phaseId + '-details');
+      if (selectedPanel) selectedPanel.classList.remove('hidden');
+      
+      const buttons = document.querySelectorAll('.phase-btn');
+      buttons.forEach(btn => {
+        btn.classList.remove('border-brass', 'bg-[#f1ede6]');
+        btn.classList.add('border-stone', 'bg-transparent');
+        const phaseNum = btn.querySelector('.font-header:first-child');
+        if (phaseNum) {
+          phaseNum.classList.remove('text-brass', 'font-bold');
+          phaseNum.classList.add('text-charcoal/50');
+        }
+      });
+      
+      const activeBtn = document.getElementById('btn-' + phaseId);
+      if (activeBtn) {
+        activeBtn.classList.remove('border-stone', 'bg-transparent');
+        activeBtn.classList.add('border-brass', 'bg-[#f1ede6]');
+        const phaseNum = activeBtn.querySelector('.font-header:first-child');
+        if (phaseNum) {
+          phaseNum.classList.remove('text-charcoal/50');
+          phaseNum.classList.add('text-brass', 'font-bold');
+        }
+      }
+      
+      const progressFill = document.getElementById('progress-fill');
+      const progressPercent = document.getElementById('progress-percent');
+      if (progressFill && progressPercent) {
+        let percent = "45%";
+        if (phaseId === 'phase-1') percent = "100%";
+        else if (phaseId === 'phase-2') percent = "45%";
+        else if (phaseId === 'phase-3') percent = "15%";
+        else if (phaseId === 'phase-4') percent = "0%";
+        
+        progressFill.style.width = percent;
+        progressPercent.innerText = percent;
+      }
+    }
+
+    // 4. Unit Floorplan switcher
+    function selectUnit(unitId) {
+      const details = document.querySelectorAll('.unit-detail-panel');
+      details.forEach(d => d.classList.add('hidden'));
+      
+      const imgs = document.querySelectorAll('.unit-img');
+      imgs.forEach(s => s.classList.add('hidden'));
+      
+      const activeDetail = document.getElementById(unitId + '-details');
+      if (activeDetail) activeDetail.classList.remove('hidden');
+      
+      const activeImg = document.getElementById(unitId + '-img');
+      if (activeImg) activeImg.classList.remove('hidden');
+      
+      const buttons = document.querySelectorAll('.unit-btn');
+      buttons.forEach(btn => {
+        btn.classList.remove('text-forest', 'font-semibold', 'border-forest');
+        btn.classList.add('text-charcoal/60', 'border-transparent');
+      });
+      
+      const activeBtn = document.getElementById('btn-' + unitId);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-charcoal/60', 'border-transparent');
+        activeBtn.classList.add('text-forest', 'font-semibold', 'border-forest');
+      }
+    }
+
+    function openBlueprintModal() {
+      const activeImg = document.querySelector('.unit-img:not(.hidden)');
+      if (!activeImg) return;
+      
+      const modal = document.getElementById('blueprint-modal');
+      const modalImg = document.getElementById('modal-blueprint-img');
+      if (modal && modalImg) {
+        modalImg.src = activeImg.src;
+        modalImg.alt = activeImg.alt;
+        modal.classList.remove('hidden');
+        setTimeout(() => {
+          modal.classList.remove('opacity-0');
+        }, 10);
+      }
+    }
+
+    function closeBlueprintModal() {
+      const modal = document.getElementById('blueprint-modal');
+      if (modal) {
+        modal.classList.add('opacity-0');
+        setTimeout(() => {
+          modal.classList.add('hidden');
+        }, 300);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const closeBtn = document.getElementById('close-blueprint-btn');
+      const modal = document.getElementById('blueprint-modal');
+      if (closeBtn) closeBtn.addEventListener('click', closeBlueprintModal);
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeBlueprintModal();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+          closeBlueprintModal();
+        }
+      });
+    });
+
+    // 5. GSAP Reveals
+    if (window.gsap && window.ScrollTrigger) {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.utils.toArray('.gs-reveal').forEach((elem) => {
+        gsap.fromTo(elem, 
+          { y: 30, opacity: 0 },
+          {
+            scrollTrigger: {
+              trigger: elem,
+              start: "top 85%",
+              toggleActions: "play none none none"
+            },
+            y: 0,
+            opacity: 1,
+            duration: 1.2,
+            ease: "power3.out"
+          }
+        );
+      });
+    }
+
+    // 6. Three.js background animation
+    (function initThree() {
+      const container = document.getElementById('three-hero-container');
+      if (!container) return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(65, container.clientWidth / container.clientHeight, 0.1, 1000);
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.appendChild(renderer.domElement);
+
+      const particlesCount = 700;
+      const positions = new Float32Array(particlesCount * 3);
+      const randomSpeeds = new Float32Array(particlesCount);
+      
+      for (let i = 0; i < particlesCount * 3; i += 3) {
+        positions[i] = (Math.random() - 0.5) * 12; // x
+        positions[i+1] = (Math.random() - 0.5) * 8; // y
+        positions[i+2] = (Math.random() - 0.5) * 6; // z
+        randomSpeeds[i/3] = 0.001 + Math.random() * 0.002;
+      }
+      
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      
+      const createTexture = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 16;
+        canvas.height = 16;
+        const ctx = canvas.getContext('2d');
+        const gradient = ctx.createRadialGradient(8, 8, 0, 8, 8, 8);
+        gradient.addColorStop(0, 'rgba(197, 168, 128, 1)');
+        gradient.addColorStop(1, 'rgba(197, 168, 128, 0)');
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, 16, 16);
+        return new THREE.CanvasTexture(canvas);
+      };
+
+      const material = new THREE.PointsMaterial({
+        size: 0.06,
+        map: createTexture(),
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      
+      const particleSystem = new THREE.Points(geometry, material);
+      scene.add(particleSystem);
+      
+      camera.position.z = 4.5;
+
+      let mouseX = 0, mouseY = 0, targetX = 0, targetY = 0;
+      window.addEventListener('mousemove', (e) => {
+        mouseX = (e.clientX / window.innerWidth) - 0.5;
+        mouseY = (e.clientY / window.innerHeight) - 0.5;
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const pos = geometry.attributes.position.array;
+        for (let i = 0; i < particlesCount; i++) {
+          const idx = i * 3 + 1;
+          pos[idx] += randomSpeeds[i];
+          if (pos[idx] > 4) pos[idx] = -4;
+        }
+        geometry.attributes.position.needsUpdate = true;
+
+        targetX += (mouseX - targetX) * 0.05;
+        targetY += (mouseY - targetY) * 0.05;
+        particleSystem.rotation.y = targetX * 0.4;
+        particleSystem.rotation.x = -targetY * 0.4;
+
+        renderer.render(scene, camera);
+      }
+
+      animate();
+
+      window.addEventListener('resize', () => {
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+    })();
+  </script>
+</body>
+</html>
